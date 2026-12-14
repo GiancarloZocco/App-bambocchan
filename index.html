@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="it">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,47 +14,28 @@
   <!-- Unica risorsa esterna: font Nunito e icone Material Symbols Rounded -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
 
   <style>
     /* === VARIABILI (colori, font, raggi, ombre) === */
     :root {
-      --color-page: #f3ece3;
-      /* sfondo fuori dall'app (schermi grandi) */
-      --color-bg: #fbf7f1;
-      /* sfondo dell'app */
-      --color-card: #ffffff;
-      /* sfondo delle card */
-      --color-text: #2a2422;
-      /* testo principale */
-      --color-text-soft: #6f6560;
-      /* testo secondario */
-      --color-rose: #d4808c;
-      /* rosa principale */
-      --color-rose-soft: #fdeef0;
-      /* rosa chiaro (sfondi) */
-      --color-gold: #d79a5b;
-      /* arancio/oro per le etichette */
-      --color-gold-soft: #fbf1e4;
-      /* oro chiaro (sfondi) */
-      --color-track: #f0e8e1;
-      /* barre vuote */
-      --color-border: #f3e9e4;
-      /* bordi leggeri */
-      --color-danger: #b4414f;
-      /* rosso del pulsante elimina */
-      --color-on-accent: #ffffff;
-      /* testo sopra i pulsanti colorati */
-      --color-done-border: #f3ccd1;
-      /* bordo delle card già fatte */
-      --color-check-border: #f1d9dc;
-      /* bordo del cerchio da spuntare */
-      --color-note-bg: #fdf4e8;
-      /* sfondo del promemoria */
-      --color-note-border: #f3e3cf;
-      /* bordo del promemoria */
+      --color-page: #f3ece3;          /* sfondo fuori dall'app (schermi grandi) */
+      --color-bg: #fbf7f1;            /* sfondo dell'app */
+      --color-card: #ffffff;          /* sfondo delle card */
+      --color-text: #2a2422;          /* testo principale */
+      --color-text-soft: #6f6560;     /* testo secondario */
+      --color-rose: #d4808c;          /* rosa principale */
+      --color-rose-soft: #fdeef0;     /* rosa chiaro (sfondi) */
+      --color-gold: #d79a5b;          /* arancio/oro per le etichette */
+      --color-gold-soft: #fbf1e4;     /* oro chiaro (sfondi) */
+      --color-track: #f0e8e1;         /* barre vuote */
+      --color-border: #f3e9e4;        /* bordi leggeri */
+      --color-danger: #b4414f;        /* rosso del pulsante elimina */
+      --color-on-accent: #ffffff;     /* testo sopra i pulsanti colorati */
+      --color-done-border: #f3ccd1;   /* bordo delle card già fatte */
+      --color-check-border: #f1d9dc;  /* bordo del cerchio da spuntare */
+      --color-note-bg: #fdf4e8;       /* sfondo del promemoria */
+      --color-note-border: #f3e3cf;   /* bordo del promemoria */
 
       --font-main: "Nunito", system-ui, sans-serif;
 
@@ -69,74 +49,40 @@
 
     /* === TEMI (si cambiano dal profilo: cambiano solo le variabili) === */
     :root[data-theme="gotico"] {
-      --color-page: #0b080e;
-      --color-bg: #15101a;
-      --color-card: #1f1826;
-      --color-text: #efe8f3;
-      --color-text-soft: #a99bb5;
-      --color-rose: #b3234f;
-      --color-rose-soft: #3a1522;
-      --color-gold: #b99a5b;
-      --color-gold-soft: #2f2616;
-      --color-track: #2e2437;
-      --color-border: #33283d;
-      --color-danger: #e05a77;
-      --color-done-border: #5c2036;
-      --color-check-border: #4a3a58;
-      --color-note-bg: #251c2d;
-      --color-note-border: #3b2d47;
+      --color-page: #0b080e; --color-bg: #15101a; --color-card: #1f1826;
+      --color-text: #efe8f3; --color-text-soft: #a99bb5;
+      --color-rose: #b3234f; --color-rose-soft: #3a1522;
+      --color-gold: #b99a5b; --color-gold-soft: #2f2616;
+      --color-track: #2e2437; --color-border: #33283d; --color-danger: #e05a77;
+      --color-done-border: #5c2036; --color-check-border: #4a3a58;
+      --color-note-bg: #251c2d; --color-note-border: #3b2d47;
       --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.45);
       --shadow-button: 0 6px 16px rgba(179, 35, 79, 0.4);
     }
-
     :root[data-theme="lavanda"] {
-      --color-page: #ece8f5;
-      --color-bg: #f6f3fc;
-      --color-card: #ffffff;
-      --color-text: #2a2438;
-      --color-text-soft: #6c6480;
-      --color-rose: #8d73c9;
-      --color-rose-soft: #eee8fa;
-      --color-gold: #5fa3b8;
-      --color-gold-soft: #e6f3f7;
-      --color-track: #e8e2f3;
-      --color-border: #e9e3f4;
-      --color-done-border: #d3c7ee;
-      --color-check-border: #d9d0ee;
-      --color-note-bg: #eef6f9;
-      --color-note-border: #d4e7ee;
+      --color-page: #ece8f5; --color-bg: #f6f3fc; --color-card: #ffffff;
+      --color-text: #2a2438; --color-text-soft: #6c6480;
+      --color-rose: #8d73c9; --color-rose-soft: #eee8fa;
+      --color-gold: #5fa3b8; --color-gold-soft: #e6f3f7;
+      --color-track: #e8e2f3; --color-border: #e9e3f4;
+      --color-done-border: #d3c7ee; --color-check-border: #d9d0ee;
+      --color-note-bg: #eef6f9; --color-note-border: #d4e7ee;
       --shadow-button: 0 6px 16px rgba(141, 115, 201, 0.35);
     }
-
     :root[data-theme="menta"] {
-      --color-page: #e5efe9;
-      --color-bg: #f2f8f4;
-      --color-card: #ffffff;
-      --color-text: #22302a;
-      --color-text-soft: #5f7268;
-      --color-rose: #4f9d7f;
-      --color-rose-soft: #e3f3ec;
-      --color-gold: #d99a6c;
-      --color-gold-soft: #fbefe6;
-      --color-track: #e0ece5;
-      --color-border: #e1eee7;
-      --color-done-border: #bfe0d1;
-      --color-check-border: #cfe5da;
-      --color-note-bg: #fbf3ea;
-      --color-note-border: #f0e0cf;
+      --color-page: #e5efe9; --color-bg: #f2f8f4; --color-card: #ffffff;
+      --color-text: #22302a; --color-text-soft: #5f7268;
+      --color-rose: #4f9d7f; --color-rose-soft: #e3f3ec;
+      --color-gold: #d99a6c; --color-gold-soft: #fbefe6;
+      --color-track: #e0ece5; --color-border: #e1eee7;
+      --color-done-border: #bfe0d1; --color-check-border: #cfe5da;
+      --color-note-bg: #fbf3ea; --color-note-border: #f0e0cf;
       --shadow-button: 0 6px 16px rgba(79, 157, 127, 0.35);
     }
 
     /* === BASE === */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
 
     body {
       font-family: var(--font-main);
@@ -144,17 +90,8 @@
       background: var(--color-page);
     }
 
-    button {
-      font-family: inherit;
-      border: none;
-      background: none;
-      cursor: pointer;
-      color: inherit;
-    }
-
-    ul {
-      list-style: none;
-    }
+    button { font-family: inherit; border: none; background: none; cursor: pointer; color: inherit; }
+    ul { list-style: none; }
 
     /* Classe per le icone Material Symbols */
     .material-symbols-rounded {
@@ -184,24 +121,11 @@
       align-items: center;
       margin-top: 22px;
     }
-
-    .header__title {
-      font-size: 26px;
-      font-weight: 800;
-    }
-
-    .header__subtitle {
-      margin-top: 4px;
-      font-size: 16px;
-      color: var(--color-text-soft);
-    }
-
+    .header__title { font-size: 26px; font-weight: 800; }
+    .header__subtitle { margin-top: 4px; font-size: 16px; color: var(--color-text-soft); }
     .header__profile {
-      width: 38px;
-      height: 38px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 38px; height: 38px;
+      display: flex; align-items: center; justify-content: center;
       border-radius: 50%;
       background: var(--color-card);
       color: var(--color-rose);
@@ -209,104 +133,35 @@
       overflow: hidden;
       font-size: 22px;
     }
+    .header__profile img { width: 100%; height: 100%; object-fit: cover; }
 
-    .header__profile img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .account {
-      margin: 4px 0 8px;
-      padding-top: 10px;
-      border-top: 1px solid var(--color-border);
-    }
-
-    .account__text {
-      font-size: 14px;
-      margin-bottom: 8px;
-    }
+    .account { margin: 4px 0 8px; padding-top: 10px; border-top: 1px solid var(--color-border); }
+    .account__text { font-size: 14px; margin-bottom: 8px; }
 
     /* Scelte nel profilo: avatar e temi */
-    .choice-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--color-text-soft);
-      margin: 4px 0;
-    }
-
-    .avatar-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
+    .choice-title { font-size: 13px; font-weight: 700; color: var(--color-text-soft); margin: 4px 0; }
+    .avatar-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
     .avatar-option {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--color-bg);
-      border: 2px solid var(--color-border);
-      font-size: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--color-bg); border: 2px solid var(--color-border);
+      font-size: 22px; display: flex; align-items: center; justify-content: center;
       overflow: hidden;
     }
-
-    .avatar-option img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .avatar-option.is-selected {
-      border-color: var(--color-rose);
-    }
-
-    .photo-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
+    .avatar-option img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar-option.is-selected { border-color: var(--color-rose); }
+    .photo-row { display: flex; gap: 8px; margin-bottom: 14px; }
     .small-button {
-      padding: 7px 12px;
-      border-radius: var(--radius-pill);
-      border: 1.5px solid var(--color-rose);
-      color: var(--color-rose);
-      font-size: 13px;
-      font-weight: 800;
+      padding: 7px 12px; border-radius: var(--radius-pill);
+      border: 1.5px solid var(--color-rose); color: var(--color-rose);
+      font-size: 13px; font-weight: 800;
     }
-
-    .theme-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
+    .theme-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
     .theme-option {
-      padding: 8px 4px;
-      border-radius: 12px;
-      border: 2px solid var(--color-border);
-      background: var(--color-bg);
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--color-text);
+      padding: 8px 4px; border-radius: 12px; border: 2px solid var(--color-border);
+      background: var(--color-bg); font-size: 12px; font-weight: 800; color: var(--color-text);
     }
-
-    .theme-option__swatch {
-      display: block;
-      height: 16px;
-      border-radius: 8px;
-      margin-bottom: 6px;
-    }
-
-    .theme-option.is-selected {
-      border-color: var(--color-rose);
-    }
+    .theme-option__swatch { display: block; height: 16px; border-radius: 8px; margin-bottom: 6px; }
+    .theme-option.is-selected { border-color: var(--color-rose); }
 
     /* === CARD PROGRESSO (solo oggi) === */
     .progress {
@@ -316,227 +171,78 @@
       background: var(--color-card);
       box-shadow: var(--shadow-card);
     }
-
-    .progress__top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
+    .progress__top { display: flex; justify-content: space-between; align-items: center; }
     .label {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--color-gold);
+      font-size: 12px; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--color-gold);
     }
-
     .progress__badge {
       padding: 5px 12px;
       border-radius: var(--radius-pill);
       background: var(--color-rose-soft);
       color: var(--color-rose);
-      font-size: 13px;
-      font-weight: 800;
+      font-size: 13px; font-weight: 800;
     }
-
-    .progress__middle {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .progress__counter {
-      font-size: 21px;
-      font-weight: 800;
-    }
-
-    .progress__day {
-      font-size: 14px;
-      color: var(--color-text-soft);
-      text-align: right;
-    }
-
-    .progress__bar {
-      display: flex;
-      gap: 6px;
-      margin-top: 16px;
-      min-height: 8px;
-    }
-
-    .progress__segment {
-      flex: 1;
-      height: 8px;
-      border-radius: var(--radius-pill);
-      background: var(--color-track);
-    }
-
-    .progress__segment.is-filled {
-      background: var(--color-rose);
-    }
+    .progress__middle { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 14px; }
+    .progress__counter { font-size: 21px; font-weight: 800; }
+    .progress__day { font-size: 14px; color: var(--color-text-soft); text-align: right; }
+    .progress__bar { display: flex; gap: 6px; margin-top: 16px; min-height: 8px; }
+    .progress__segment { flex: 1; height: 8px; border-radius: var(--radius-pill); background: var(--color-track); }
+    .progress__segment.is-filled { background: var(--color-rose); }
 
     /* === SCHEDE: AGENDA / STORICO === */
     .tabs {
-      display: flex;
-      gap: 4px;
-      margin-top: 18px;
-      padding: 4px;
+      display: flex; gap: 4px;
+      margin-top: 18px; padding: 4px;
       border-radius: var(--radius-pill);
       background: var(--color-card);
       box-shadow: var(--shadow-card);
     }
-
     .tab {
-      flex: 1;
-      padding: 10px;
+      flex: 1; padding: 10px;
       border-radius: var(--radius-pill);
-      font-size: 14px;
-      font-weight: 800;
+      font-size: 14px; font-weight: 800;
       color: var(--color-text-soft);
     }
-
     /* Calendario */
-    .calendar {
-      background: var(--color-card);
-      border-radius: var(--radius-card);
-      box-shadow: var(--shadow-card);
-      padding: 14px;
-    }
-
-    .calendar__head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .calendar__month {
-      font-size: 16px;
-      font-weight: 800;
-      text-transform: capitalize;
-    }
-
-    .calendar__nav {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--color-rose-soft);
-      color: var(--color-rose);
-      font-size: 20px;
-      font-weight: 800;
-    }
-
-    .calendar__grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-      text-align: center;
-    }
-
-    .calendar__dow {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--color-text-soft);
-      padding: 4px 0;
-    }
-
+    .calendar { background: var(--color-card); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 14px; }
+    .calendar__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .calendar__month { font-size: 16px; font-weight: 800; text-transform: capitalize; }
+    .calendar__nav { width: 34px; height: 34px; border-radius: 50%; background: var(--color-rose-soft); color: var(--color-rose); font-size: 20px; font-weight: 800; }
+    .calendar__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+    .calendar__dow { font-size: 11px; font-weight: 800; color: var(--color-text-soft); padding: 4px 0; }
     .calendar__day {
-      aspect-ratio: 1;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
+      aspect-ratio: 1; border-radius: 10px; font-size: 14px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
       color: var(--color-text);
     }
+    .calendar__day--empty { visibility: hidden; }
+    .calendar__day--today { border: 1.5px solid var(--color-rose); }
+    .calendar__day--selected { background: var(--color-rose); color: var(--color-on-accent); }
+    .calendar__dot { width: 5px; height: 5px; border-radius: 50%; background: var(--color-gold); }
+    .calendar__day--selected .calendar__dot { background: #ffffff; }
+    .calendar__dot--none { visibility: hidden; }
+    #calendar-detail { margin-top: 14px; }
 
-    .calendar__day--empty {
-      visibility: hidden;
-    }
-
-    .calendar__day--today {
-      border: 1.5px solid var(--color-rose);
-    }
-
-    .calendar__day--selected {
-      background: var(--color-rose);
-      color: var(--color-on-accent);
-    }
-
-    .calendar__dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--color-gold);
-    }
-
-    .calendar__day--selected .calendar__dot {
-      background: #ffffff;
-    }
-
-    .calendar__dot--none {
-      visibility: hidden;
-    }
-
-    #calendar-detail {
-      margin-top: 14px;
-    }
-
-    .tab.is-active {
-      background: var(--color-rose);
-      color: var(--color-on-accent);
-    }
+    .tab.is-active { background: var(--color-rose); color: var(--color-on-accent); }
 
     /* === AGENDA E STORICO === */
-    .agenda {
-      margin-top: 6px;
-    }
-
-    .agenda__day {
-      margin-top: 18px;
-    }
-
+    .agenda { margin-top: 6px; }
+    .agenda__day { margin-top: 18px; }
     .agenda__title {
       margin-bottom: 8px;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--color-gold);
+      font-size: 13px; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--color-gold);
     }
-
-    .agenda__title--today {
-      color: var(--color-rose);
-    }
-
-    .empty-day {
-      font-size: 14px;
-      color: var(--color-text-soft);
-    }
-
+    .agenda__title--today { color: var(--color-rose); }
+    .empty-day { font-size: 14px; color: var(--color-text-soft); }
     .checklist__title {
       margin-bottom: 10px;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--color-text-soft);
+      font-size: 14px; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--color-text-soft);
     }
-
-    .checklist {
-      margin-top: 26px;
-    }
-
-    .checklist__list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .checklist { margin-top: 26px; }
+    .checklist__list { display: flex; flex-direction: column; gap: 10px; }
 
     /* Messaggi quando non c'è ancora niente */
     .empty-message {
@@ -550,329 +256,139 @@
       border: 1px dashed var(--color-border);
       border-radius: var(--radius-card);
     }
-
-    .empty-message strong {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 17px;
-      color: var(--color-text);
-    }
-
-    .empty-message .material-symbols-rounded {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 32px;
-      color: var(--color-rose);
-    }
+    .empty-message strong { display: block; margin-bottom: 6px; font-size: 17px; color: var(--color-text); }
+    .empty-message .material-symbols-rounded { display: block; margin-bottom: 8px; font-size: 32px; color: var(--color-rose); }
 
     /* Singola card (voce dell'agenda, della cronologia o prodotto) */
     .product {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      display: flex; align-items: center; gap: 12px;
       padding: 14px;
       border-radius: var(--radius-card);
       background: var(--color-card);
       border: 1px solid var(--color-border);
       box-shadow: var(--shadow-card);
     }
-
-    .product.is-done {
-      border-color: var(--color-done-border);
-    }
-
-    .product__info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    /* min-width serve per tagliare il testo lungo con "..." */
+    .product.is-done { border-color: var(--color-done-border); }
+    .product__info { flex: 1; min-width: 0; }  /* min-width serve per tagliare il testo lungo con "..." */
     .product__name {
-      font-size: 16px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 16px; font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-
-    .product__meta {
-      margin-top: 3px;
-      font-size: 13px;
-      color: var(--color-text-soft);
-    }
-
+    .product__meta { margin-top: 3px; font-size: 13px; color: var(--color-text-soft); }
     .product__icon {
-      width: 42px;
-      height: 42px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 42px; height: 42px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
       border-radius: 14px;
       font-size: 24px;
     }
-
-    .product__icon--pink {
-      background: var(--color-rose-soft);
-      color: var(--color-rose);
-    }
-
-    .product__icon--gold {
-      background: var(--color-gold-soft);
-      color: var(--color-gold);
-    }
-
-    .product__done-mark {
-      color: var(--color-rose);
-      font-size: 22px;
-    }
+    .product__icon--pink { background: var(--color-rose-soft); color: var(--color-rose); }
+    .product__icon--gold { background: var(--color-gold-soft); color: var(--color-gold); }
+    .product__done-mark { color: var(--color-rose); font-size: 22px; }
 
     /* Checkbox personalizzata: l'input vero è nascosto, si vede solo il cerchio */
-    .check {
-      cursor: pointer;
-      display: flex;
-    }
-
-    .check__input {
-      position: absolute;
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
+    .check { cursor: pointer; display: flex; }
+    .check__input { position: absolute; opacity: 0; width: 0; height: 0; }
     .check__circle {
-      width: 22px;
-      height: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 22px; height: 22px;
+      display: flex; align-items: center; justify-content: center;
       border-radius: 50%;
       border: 2px solid var(--color-check-border);
       color: transparent;
       font-size: 16px;
       transition: background 0.15s, border-color 0.15s;
     }
-
-    .check__input:checked+.check__circle {
-      background: var(--color-rose);
-      border-color: var(--color-rose);
-      color: var(--color-on-accent);
-    }
-
-    .check__input:focus-visible+.check__circle {
-      outline: 2px solid var(--color-rose);
-      outline-offset: 2px;
-    }
+    .check__input:checked + .check__circle { background: var(--color-rose); border-color: var(--color-rose); color: var(--color-on-accent); }
+    .check__input:focus-visible + .check__circle { outline: 2px solid var(--color-rose); outline-offset: 2px; }
 
     /* Nome modificabile, orari e pulsante elimina (elenco prodotti) */
     .name-input {
-      display: block;
-      width: 100%;
-      font-family: inherit;
-      color: inherit;
+      display: block; width: 100%;
+      font-family: inherit; color: inherit;
       background: transparent;
-      border: none;
-      border-bottom: 1px dashed transparent;
+      border: none; border-bottom: 1px dashed transparent;
       padding: 0;
     }
-
-    .name-input:hover {
-      border-bottom-color: var(--color-border);
-    }
-
-    .name-input:focus {
-      outline: none;
-      border-bottom: 1px solid var(--color-rose);
-    }
-
-    .times {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px 14px;
-      margin-top: 8px;
-      font-size: 12px;
-      color: var(--color-text-soft);
-    }
-
-    .times label {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .name-input:hover { border-bottom-color: var(--color-border); }
+    .name-input:focus { outline: none; border-bottom: 1px solid var(--color-rose); }
+    .times { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 8px; font-size: 12px; color: var(--color-text-soft); }
+    .times label { display: flex; align-items: center; gap: 6px; }
     .time-input {
-      font-family: inherit;
-      font-size: 13px;
+      font-family: inherit; font-size: 13px;
       color: var(--color-text);
       background: var(--color-rose-soft);
-      border: none;
-      border-radius: 8px;
+      border: none; border-radius: 8px;
       padding: 2px 6px;
       cursor: pointer;
     }
-
-    .delete-button {
-      display: flex;
-      align-items: center;
-      padding: 6px;
-      color: var(--color-text-soft);
-      border-radius: 10px;
-    }
-
-    .delete-button.is-armed {
-      color: var(--color-on-accent);
-      background: var(--color-danger);
-      font-size: 13px;
-      font-weight: 800;
-      padding: 6px 10px;
-    }
+    .delete-button { display: flex; align-items: center; padding: 6px; color: var(--color-text-soft); border-radius: 10px; }
+    .delete-button.is-armed { color: var(--color-on-accent); background: var(--color-danger); font-size: 13px; font-weight: 800; padding: 6px 10px; }
 
     /* === REGOLE DELL'APP (elenco dei tipi di prodotto) === */
-    .rules {
-      margin-top: 22px;
-      border-radius: var(--radius-card);
-      background: var(--color-card);
-      box-shadow: var(--shadow-card);
-    }
-
-    .rules__summary {
-      padding: 16px 18px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .rules__body {
-      padding: 0 18px 18px;
-    }
-
-    .rules__note {
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--color-text-soft);
-    }
-
+    .rules { margin-top: 22px; border-radius: var(--radius-card); background: var(--color-card); box-shadow: var(--shadow-card); }
+    .rules__summary { padding: 16px 18px; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .rules__body { padding: 0 18px 18px; }
+    .rules__note { font-size: 13px; line-height: 1.5; color: var(--color-text-soft); }
     .rules__group {
       margin-top: 18px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--color-gold);
+      font-size: 12px; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--color-gold);
     }
-
-    .rules__item {
-      padding: 10px 0;
-      border-bottom: 1px solid var(--color-border);
-    }
-
-    .rules__item:last-child {
-      border-bottom: none;
-    }
-
-    .rules__name {
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .rules__line {
-      margin-top: 2px;
-      font-size: 13px;
-      line-height: 1.45;
-      color: var(--color-text-soft);
-    }
-
-    .rules__line--avoid {
-      color: var(--color-danger);
-    }
+    .rules__item { padding: 10px 0; border-bottom: 1px solid var(--color-border); }
+    .rules__item:last-child { border-bottom: none; }
+    .rules__name { font-size: 15px; font-weight: 700; }
+    .rules__line { margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--color-text-soft); }
+    .rules__line--avoid { color: var(--color-danger); }
 
     /* Prossima volta (prodotti 1 volta a settimana) e avvisi */
     .next-input {
-      font-family: inherit;
-      font-size: 13px;
+      font-family: inherit; font-size: 13px;
       color: var(--color-text);
       background: var(--color-rose-soft);
-      border: none;
-      border-radius: 8px;
+      border: none; border-radius: 8px;
       padding: 2px 6px;
       cursor: pointer;
     }
-
     .done-today-button {
       padding: 4px 10px;
       border-radius: var(--radius-pill);
       border: 1.5px solid var(--color-rose);
       color: var(--color-rose);
-      font-size: 12px;
-      font-weight: 800;
+      font-size: 12px; font-weight: 800;
     }
-
-    .done-today-button:disabled {
-      opacity: 0.55;
-      cursor: default;
-    }
-
-    .product__meta--warn {
-      color: var(--color-danger);
-      font-weight: 700;
-    }
+    .done-today-button:disabled { opacity: 0.55; cursor: default; }
+    .product__meta--warn { color: var(--color-danger); font-weight: 700; }
 
     /* === PULSANTI === */
     .add-button {
-      width: 100%;
-      margin-top: 22px;
-      padding: 18px;
+      width: 100%; margin-top: 22px; padding: 18px;
       border-radius: var(--radius-pill);
-      background: var(--color-rose);
-      color: var(--color-on-accent);
-      font-size: 17px;
-      font-weight: 800;
+      background: var(--color-rose); color: var(--color-on-accent);
+      font-size: 17px; font-weight: 800;
       box-shadow: var(--shadow-button);
     }
-
-    .add-button:active {
-      transform: scale(0.98);
-    }
-
+    .add-button:active { transform: scale(0.98); }
     .notify-button {
-      width: 100%;
-      margin-top: 12px;
-      padding: 14px;
+      width: 100%; margin-top: 12px; padding: 14px;
       border-radius: var(--radius-pill);
       background: var(--color-card);
       border: 2px solid var(--color-rose);
       color: var(--color-rose);
-      font-size: 15px;
-      font-weight: 800;
+      font-size: 15px; font-weight: 800;
     }
-
-    .notify-button:disabled {
-      opacity: 0.6;
-      cursor: default;
-    }
+    .notify-button:disabled { opacity: 0.6; cursor: default; }
 
     /* === PROMEMORIA === */
     .reminder {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 16px;
-      padding: 14px;
+      display: flex; align-items: center; gap: 12px;
+      margin-top: 16px; padding: 14px;
       border-radius: var(--radius-box);
       background: var(--color-note-bg);
       border: 1px solid var(--color-note-border);
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 15px; font-weight: 600;
     }
-
     .reminder__icon {
-      width: 38px;
-      height: 38px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 38px; height: 38px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
       border-radius: 50%;
       background: var(--color-card);
       font-size: 20px;
@@ -880,8 +396,7 @@
 
     /* === FINESTRE (nuovo prodotto e profilo) === */
     .dialog {
-      margin: auto;
-      /* serve per centrarla (il reset in alto lo azzera) */
+      margin: auto;                       /* serve per centrarla (il reset in alto lo azzera) */
       width: calc(100% - 36px);
       max-width: 380px;
       max-height: 90vh;
@@ -894,321 +409,167 @@
       font-family: inherit;
       box-shadow: 0 10px 30px rgba(42, 36, 34, 0.25);
     }
-
-    .dialog::backdrop {
-      background: rgba(42, 36, 34, 0.45);
-    }
-
-    .dialog__title {
-      font-size: 20px;
-      font-weight: 800;
-      margin-bottom: 14px;
-    }
-
-    .dialog__hint {
-      min-height: 40px;
-      margin-bottom: 8px;
-      font-size: 13px;
-      line-height: 1.4;
-      color: var(--color-gold);
-      font-weight: 700;
-    }
-
-    .field {
-      display: block;
-      margin-bottom: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--color-text-soft);
-    }
-
+    .dialog::backdrop { background: rgba(42, 36, 34, 0.45); }
+    .dialog__title { font-size: 20px; font-weight: 800; margin-bottom: 14px; }
+    .dialog__hint { min-height: 40px; margin-bottom: 8px; font-size: 13px; line-height: 1.4; color: var(--color-gold); font-weight: 700; }
+    .field { display: block; margin-bottom: 12px; font-size: 13px; font-weight: 700; color: var(--color-text-soft); }
     .field__input {
-      display: block;
-      width: 100%;
-      margin-top: 4px;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 15px;
-      color: var(--color-text);
+      display: block; width: 100%; margin-top: 4px; padding: 10px 12px;
+      font-family: inherit; font-size: 15px; color: var(--color-text);
       background: var(--color-bg);
       border: 1px solid var(--color-border);
       border-radius: 12px;
     }
-
-    .field__input:focus {
-      outline: 2px solid var(--color-rose);
-      border-color: transparent;
-    }
-
-    .field__input:disabled {
-      opacity: 0.55;
-    }
-
-    .needs {
-      border: none;
-      margin-bottom: 8px;
-    }
-
-    .needs__title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--color-text-soft);
-      margin-bottom: 4px;
-    }
-
-    .need-option {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 7px 0;
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    .need-option input {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--color-rose);
-    }
-
-    .dialog__buttons {
-      display: flex;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
+    .field__input:focus { outline: 2px solid var(--color-rose); border-color: transparent; }
+    .field__input:disabled { opacity: 0.55; }
+    .needs { border: none; margin-bottom: 8px; }
+    .needs__title { font-size: 13px; font-weight: 700; color: var(--color-text-soft); margin-bottom: 4px; }
+    .need-option { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 15px; cursor: pointer; }
+    .need-option input { width: 18px; height: 18px; accent-color: var(--color-rose); }
+    .dialog__buttons { display: flex; gap: 10px; margin-top: 16px; }
     .dialog__button {
-      flex: 1;
-      padding: 12px;
+      flex: 1; padding: 12px;
       border-radius: var(--radius-pill);
       border: 2px solid var(--color-rose);
       color: var(--color-rose);
-      font-size: 15px;
-      font-weight: 800;
+      font-size: 15px; font-weight: 800;
     }
-
-    .dialog__button--primary {
-      background: var(--color-rose);
-      color: var(--color-on-accent);
-    }
-
-    .dialog__button--danger {
-      border-color: var(--color-danger);
-      color: var(--color-danger);
-    }
-
-    .dialog__button--danger.is-armed {
-      background: var(--color-danger);
-      color: var(--color-on-accent);
-    }
+    .dialog__button--primary { background: var(--color-rose); color: var(--color-on-accent); }
+    .dialog__button--danger { border-color: var(--color-danger); color: var(--color-danger); }
+    .dialog__button--danger.is-armed { background: var(--color-danger); color: var(--color-on-accent); }
 
     /* === SEZIONI: Routine / Salute === */
-    :root {
-      --color-water: #6fb1d8;
-    }
+    :root { --color-water: #6fb1d8; }             /* azzurro dell'acqua */
+    :root[data-theme="gotico"] { --color-water: #5d93b8; }
 
-    /* azzurro dell'acqua */
-    :root[data-theme="gotico"] {
-      --color-water: #5d93b8;
-    }
-
-    .sections {
-      display: flex;
-      gap: 8px;
-      margin-top: 18px;
-    }
-
+    .sections { display: flex; gap: 8px; margin-top: 18px; }
     .section-tab {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
       padding: 12px;
       border-radius: var(--radius-pill);
       background: var(--color-card);
       box-shadow: var(--shadow-card);
-      font-size: 15px;
-      font-weight: 800;
+      font-size: 15px; font-weight: 800;
       color: var(--color-text-soft);
     }
-
-    .section-tab.is-active {
-      background: var(--color-rose);
-      color: var(--color-on-accent);
-    }
+    .section-tab.is-active { background: var(--color-rose); color: var(--color-on-accent); }
 
     /* Schede interne della sezione Salute (stesso aspetto delle altre schede) */
     .htab {
-      flex: 1;
-      padding: 10px;
+      flex: 1; padding: 10px;
       border-radius: var(--radius-pill);
-      font-size: 14px;
-      font-weight: 800;
+      font-size: 14px; font-weight: 800;
       color: var(--color-text-soft);
     }
-
-    .htab.is-active {
-      background: var(--color-rose);
-      color: var(--color-on-accent);
-    }
+    .htab.is-active { background: var(--color-rose); color: var(--color-on-accent); }
 
     /* Frase dolce */
     .sweet {
-      margin-top: 16px;
-      padding: 14px 16px;
+      margin-top: 16px; padding: 14px 16px;
       border-radius: var(--radius-box);
       background: var(--color-rose-soft);
       border: 1px solid var(--color-done-border);
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.45;
+      font-size: 15px; font-weight: 700; line-height: 1.45;
     }
 
     /* Acqua */
-    .water {
-      margin-top: 18px;
-      padding: 16px;
-      border-radius: var(--radius-card);
-      background: var(--color-card);
-      box-shadow: var(--shadow-card);
-    }
-
-    .water__top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .water__icon {
-      color: var(--color-water);
-    }
-
-    .water__count {
-      font-size: 19px;
-      font-weight: 800;
-    }
-
-    .water__sub {
-      margin-top: 2px;
-      font-size: 13px;
-      color: var(--color-text-soft);
-    }
-
-    .water__glasses {
-      display: flex;
-      gap: 5px;
-      margin-top: 14px;
-    }
-
-    .water__glass {
-      flex: 1;
-      height: 10px;
-      border-radius: var(--radius-pill);
-      background: var(--color-track);
-    }
-
-    .water__glass.is-filled {
-      background: var(--color-water);
-    }
-
-    .water__buttons {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
+    .water { margin-top: 18px; padding: 16px; border-radius: var(--radius-card); background: var(--color-card); box-shadow: var(--shadow-card); }
+    .water__top { display: flex; align-items: center; gap: 12px; }
+    .water__icon { color: var(--color-water); }
+    .water__count { font-size: 19px; font-weight: 800; }
+    .water__sub { margin-top: 2px; font-size: 13px; color: var(--color-text-soft); }
+    .water__glasses { display: flex; gap: 5px; margin-top: 14px; }
+    .water__glass { flex: 1; height: 10px; border-radius: var(--radius-pill); background: var(--color-track); }
+    .water__glass.is-filled { background: var(--color-water); }
+    .water__buttons { display: flex; gap: 8px; margin-top: 14px; }
     .water__button {
-      flex: 1;
-      padding: 14px;
+      flex: 1; padding: 14px;
       border-radius: var(--radius-pill);
       border: 2px solid var(--color-rose);
       color: var(--color-rose);
-      font-size: 16px;
-      font-weight: 800;
+      font-size: 16px; font-weight: 800;
     }
-
-    .water__button--primary {
-      flex: 3;
-      background: var(--color-rose);
-      color: var(--color-on-accent);
-    }
-
-    .link-button {
-      margin-top: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--color-text-soft);
-      text-decoration: underline;
-    }
+    .water__button--primary { flex: 3; background: var(--color-rose); color: var(--color-on-accent); }
+    .link-button { margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--color-text-soft); text-decoration: underline; }
 
     /* Titoli di gruppo nella sezione Salute */
     .group-title {
       margin: 22px 0 10px;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--color-gold);
+      font-size: 13px; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--color-gold);
     }
-
-    .group-note {
-      margin-top: 18px;
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--color-text-soft);
-    }
+    .group-note { margin-top: 18px; font-size: 13px; line-height: 1.5; color: var(--color-text-soft); }
 
     /* Giorni e orari nella finestra della terapia */
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 4px 0 12px;
-    }
-
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
     .chip {
       padding: 8px 11px;
       border-radius: var(--radius-pill);
       border: 1.5px solid var(--color-border);
       background: var(--color-bg);
-      font-size: 13px;
-      font-weight: 800;
+      font-size: 13px; font-weight: 800;
       color: var(--color-text-soft);
     }
+    .chip.is-selected { background: var(--color-rose); border-color: var(--color-rose); color: var(--color-on-accent); }
+    .time-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+    .time-row .field__input { margin-top: 0; }
+    .icon-button { display: flex; align-items: center; padding: 6px; border-radius: 10px; color: var(--color-text-soft); }
+    .small-button--spaced { margin: 8px 0 12px; }
+    .dialog__hint--short { min-height: 0; }
 
-    .chip.is-selected {
-      background: var(--color-rose);
-      border-color: var(--color-rose);
-      color: var(--color-on-accent);
-    }
+    /* === CICLI A FASI (per esempio: esfoliazione, riparazione, pausa) === */
+    /* Ogni colore di fase imposta la variabile --phase-color, usata da chip, bordi e puntini */
+    .phase--rose { --phase-color: #d4808c; }
+    .phase--gold { --phase-color: #d79a5b; }
+    .phase--green { --phase-color: #7fae8b; }
+    .phase--blue { --phase-color: #6fa8c9; }
+    .phase--purple { --phase-color: #a58bc9; }
+    .phase--gray { --phase-color: #a39a94; }
 
-    .time-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 6px;
+    .phase-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+    .phase-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--phase-color);
+      font-size: 12px; font-weight: 800;
+      color: var(--color-text);
     }
+    .phase-chip::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--phase-color); }
+    .product--phase { border-left: 5px solid var(--phase-color); }
+    .calendar__dot[class*="phase--"] { background: var(--phase-color); visibility: visible; }
+    .calendar__day--selected .calendar__dot[class*="phase--"] { background: #ffffff; }
 
-    .time-row .field__input {
-      margin-top: 0;
+    /* Finestra del ciclo: una scheda per ogni fase */
+    .phase-edit {
+      margin-top: 10px; padding: 12px;
+      border: 1px solid var(--color-border);
+      border-left: 5px solid var(--phase-color);
+      border-radius: 14px;
+      background: var(--color-bg);
     }
+    .phase-edit__top { display: flex; align-items: center; gap: 8px; }
+    .phase-edit__top .field__input { margin-top: 0; }
+    .phase-days-input { width: 72px; flex: none; }
+    .phase-edit__unit { font-size: 12px; font-weight: 700; color: var(--color-text-soft); }
+    .phase-swatches { display: flex; gap: 8px; margin: 10px 0 6px; }
+    .phase-swatch { width: 30px; height: 30px; padding: 0; border-radius: 50%; background: var(--phase-color); border: 3px solid transparent; }
+    .phase-swatch.is-selected { border-color: var(--color-text); }
+    .pick { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 14px; font-weight: 600; }
+    .pick input { width: 18px; height: 18px; accent-color: var(--color-rose); }
+    .phase-edit__tools { display: flex; justify-content: flex-end; gap: 4px; margin-top: 6px; }
 
-    .icon-button {
-      display: flex;
-      align-items: center;
-      padding: 6px;
-      border-radius: 10px;
-      color: var(--color-text-soft);
-    }
-
-    .small-button--spaced {
-      margin: 8px 0 12px;
-    }
-
-    .dialog__hint--short {
-      min-height: 0;
-    }
+    /* === CHAT CON L'ASSISTENTE (solo skincare) === */
+    .chat-open { margin: 0 0 14px; }
+    .chat-dialog { height: min(80vh, 640px); }
+    .chat-form { display: flex; flex-direction: column; height: 100%; }
+    .chat-log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 4px 2px 8px; }
+    .chat-bubble { max-width: 85%; padding: 9px 13px; border-radius: 16px; font-size: 14px; line-height: 1.4; white-space: pre-wrap; }
+    .chat-bubble--me { align-self: flex-end; background: var(--color-rose); color: var(--color-on-accent); border-bottom-right-radius: 4px; }
+    .chat-bubble--bot { align-self: flex-start; background: var(--color-rose-soft); color: var(--color-text); border-bottom-left-radius: 4px; }
+    .chat-bubble--note { align-self: center; background: transparent; color: var(--color-text-soft); font-size: 12px; font-weight: 700; }
+    .chat-row { display: flex; gap: 8px; margin-top: 8px; }
+    .chat-row .field__input { margin-top: 0; flex: 1; }
   </style>
 </head>
 
@@ -1237,57 +598,67 @@
 
     <main>
       <div id="beauty-section">
-        <!-- === CARD PROGRESSO: conta solo quello che è previsto oggi === -->
-        <section class="progress" aria-label="Routine di oggi">
-          <div class="progress__top">
-            <h2 class="label">Routine di oggi</h2>
-            <span class="progress__badge" id="percent-text">0%</span>
-          </div>
-          <div class="progress__middle">
-            <p class="progress__counter" id="counter-text">0 / 0 fatti</p>
-            <p class="progress__day" id="day-name"></p>
-          </div>
-          <div class="progress__bar" id="progress-bar"></div>
-        </section>
-
-        <!-- === SCHEDE: Agenda (prossimi giorni) e Storico (cosa hai già fatto) === -->
-        <div class="tabs" aria-label="Scegli la vista">
-          <button class="tab is-active" id="tab-agenda" data-view="agenda" aria-pressed="true">Agenda</button>
-          <button class="tab" id="tab-calendar" data-view="calendar" aria-pressed="false">Calendario</button>
-          <button class="tab" id="tab-history" data-view="history" aria-pressed="false">Storico</button>
+      <!-- === CARD PROGRESSO: conta solo quello che è previsto oggi === -->
+      <section class="progress" aria-label="Routine di oggi">
+        <div class="progress__top">
+          <h2 class="label">Routine di oggi</h2>
+          <span class="progress__badge" id="percent-text">0%</span>
         </div>
+        <div class="progress__middle">
+          <p class="progress__counter" id="counter-text">0 / 0 fatti</p>
+          <p class="progress__day" id="day-name"></p>
+        </div>
+        <div class="progress__bar" id="progress-bar"></div>
+      </section>
 
-        <!-- === AGENDA: i prossimi 7 giorni, con solo i prodotti previsti (la crea il JavaScript) === -->
-        <section class="agenda" id="agenda-view" aria-label="Agenda dei prossimi giorni"></section>
+      <!-- === CHAT CON L'ASSISTENTE: vede e segna solo la skincare === -->
+      <button class="add-button chat-open" id="chat-open-button">Chiedi all'assistente</button>
 
-        <!-- === CALENDARIO: scegli un giorno e vedi cosa è previsto (lo crea il JavaScript) === -->
-        <section class="calendar" id="calendar-view" aria-label="Calendario" hidden>
-          <div class="calendar__head">
-            <button class="calendar__nav" id="calendar-prev" type="button" aria-label="Mese precedente">‹</button>
-            <h3 class="calendar__month" id="calendar-month"></h3>
-            <button class="calendar__nav" id="calendar-next" type="button" aria-label="Mese successivo">›</button>
-          </div>
-          <div class="calendar__grid" id="calendar-grid"></div>
-          <div id="calendar-detail"></div>
-        </section>
+      <!-- === SCHEDE: Agenda (prossimi giorni) e Storico (cosa hai già fatto) === -->
+      <div class="tabs" aria-label="Scegli la vista">
+        <button class="tab is-active" id="tab-agenda" data-view="agenda" aria-pressed="true">Agenda</button>
+        <button class="tab" id="tab-calendar" data-view="calendar" aria-pressed="false">Calendario</button>
+        <button class="tab" id="tab-history" data-view="history" aria-pressed="false">Storico</button>
+      </div>
 
-        <!-- === STORICO: quello che hai già segnato come fatto (lo crea il JavaScript) === -->
-        <section class="agenda" id="history-view" aria-label="Storico" hidden></section>
+      <!-- === AGENDA: i prossimi 7 giorni, con solo i prodotti previsti (la crea il JavaScript) === -->
+      <section class="agenda" id="agenda-view" aria-label="Agenda dei prossimi giorni"></section>
 
-        <!-- === PULSANTE AGGIUNGI PRODOTTO === -->
-        <button class="add-button" id="add-button">+ Aggiungi prodotto</button>
+      <!-- === CALENDARIO: scegli un giorno e vedi cosa è previsto (lo crea il JavaScript) === -->
+      <section class="calendar" id="calendar-view" aria-label="Calendario" hidden>
+        <div class="calendar__head">
+          <button class="calendar__nav" id="calendar-prev" type="button" aria-label="Mese precedente">‹</button>
+          <h3 class="calendar__month" id="calendar-month"></h3>
+          <button class="calendar__nav" id="calendar-next" type="button" aria-label="Mese successivo">›</button>
+        </div>
+        <div class="calendar__grid" id="calendar-grid"></div>
+        <div id="calendar-detail"></div>
+      </section>
 
-        <!-- === I MIEI PRODOTTI: nome, orari e pulsante elimina === -->
-        <section class="checklist" aria-label="I miei prodotti">
-          <h2 class="checklist__title">I miei prodotti</h2>
-          <ul class="checklist__list" id="my-products-list"></ul>
-        </section>
+      <!-- === STORICO: quello che hai già segnato come fatto (lo crea il JavaScript) === -->
+      <section class="agenda" id="history-view" aria-label="Storico" hidden></section>
 
-        <!-- === REGOLE: come l'app organizza ogni tipo di prodotto (le crea il JavaScript) === -->
-        <details class="rules">
-          <summary class="rules__summary">Come organizzo i prodotti</summary>
-          <div class="rules__body" id="rules-body"></div>
-        </details>
+      <!-- === PULSANTE AGGIUNGI PRODOTTO === -->
+      <button class="add-button" id="add-button">+ Aggiungi prodotto</button>
+
+      <!-- === I MIEI PRODOTTI: nome, orari e pulsante elimina === -->
+      <section class="checklist" aria-label="I miei prodotti">
+        <h2 class="checklist__title">I miei prodotti</h2>
+        <ul class="checklist__list" id="my-products-list"></ul>
+      </section>
+
+      <!-- === I MIEI CICLI: sequenze di fasi che si ripetono (esfoliazione, riparazione, pausa...) === -->
+      <section class="checklist" aria-label="I miei cicli">
+        <h2 class="checklist__title">I miei cicli</h2>
+        <ul class="checklist__list" id="my-cycles-list"></ul>
+        <button class="add-button" id="add-cycle-button">+ Nuovo ciclo</button>
+      </section>
+
+      <!-- === REGOLE: come l'app organizza ogni tipo di prodotto (le crea il JavaScript) === -->
+      <details class="rules">
+        <summary class="rules__summary">Come organizzo i prodotti</summary>
+        <div class="rules__body" id="rules-body"></div>
+      </details>
 
       </div>
 
@@ -1317,11 +688,9 @@
 
         <section class="calendar" id="health-calendar" aria-label="Calendario della salute" hidden>
           <div class="calendar__head">
-            <button class="calendar__nav" id="health-calendar-prev" type="button"
-              aria-label="Mese precedente">‹</button>
+            <button class="calendar__nav" id="health-calendar-prev" type="button" aria-label="Mese precedente">‹</button>
             <h3 class="calendar__month" id="health-calendar-month"></h3>
-            <button class="calendar__nav" id="health-calendar-next" type="button"
-              aria-label="Mese successivo">›</button>
+            <button class="calendar__nav" id="health-calendar-next" type="button" aria-label="Mese successivo">›</button>
           </div>
           <div class="calendar__grid" id="health-calendar-grid"></div>
           <div id="health-calendar-detail"></div>
@@ -1347,8 +716,7 @@
       <h2 class="dialog__title" id="add-title">Nuovo prodotto</h2>
 
       <label class="field">Nome del prodotto
-        <input class="field__input" type="text" id="new-name" maxlength="40" required
-          placeholder="Es. Tonico alla rosa">
+        <input class="field__input" type="text" id="new-name" maxlength="40" required placeholder="Es. Tonico alla rosa">
       </label>
 
       <label class="field">Che tipo di prodotto è?
@@ -1418,8 +786,7 @@
         <input class="field__input" type="email" id="auth-email" autocomplete="email" required>
       </label>
       <label class="field">Password (almeno 6 caratteri)
-        <input class="field__input" type="password" id="auth-password" autocomplete="current-password" minlength="6"
-          required>
+        <input class="field__input" type="password" id="auth-password" autocomplete="current-password" minlength="6" required>
       </label>
       <p class="dialog__hint" id="auth-message"></p>
       <div class="dialog__buttons">
@@ -1450,8 +817,7 @@
 
       <p class="choice-title">A che ora? (anche più di una volta al giorno)</p>
       <div id="therapy-times"></div>
-      <button type="button" class="small-button small-button--spaced" id="therapy-add-time">+ Aggiungi un
-        orario</button>
+      <button type="button" class="small-button small-button--spaced" id="therapy-add-time">+ Aggiungi un orario</button>
 
       <label class="field">Una nota (facoltativo)
         <input class="field__input" type="text" id="therapy-note" maxlength="60" placeholder="Es. dopo mangiato">
@@ -1461,8 +827,7 @@
         <input class="field__input" type="date" id="therapy-until">
       </label>
 
-      <p class="dialog__hint dialog__hint--short" id="therapy-hint">Scrivi quello che ti hanno indicato il medico o il
-        farmacista.</p>
+      <p class="dialog__hint dialog__hint--short" id="therapy-hint">Scrivi quello che ti hanno indicato il medico o il farmacista.</p>
 
       <div class="dialog__buttons">
         <button type="button" class="dialog__button" id="therapy-cancel">Annulla</button>
@@ -1480,8 +845,7 @@
       <h2 class="dialog__title" id="appointment-title">Nuovo appuntamento</h2>
 
       <label class="field">Che appuntamento è
-        <input class="field__input" type="text" id="appointment-name" maxlength="50" required
-          placeholder="Es. Visita reumatologo">
+        <input class="field__input" type="text" id="appointment-name" maxlength="50" required placeholder="Es. Visita reumatologo">
       </label>
 
       <label class="field">Giorno
@@ -1493,25 +857,65 @@
       </label>
 
       <label class="field">Dove (facoltativo)
-        <input class="field__input" type="text" id="appointment-place" maxlength="60"
-          placeholder="Es. Ospedale, 2° piano">
+        <input class="field__input" type="text" id="appointment-place" maxlength="60" placeholder="Es. Ospedale, 2° piano">
       </label>
 
       <label class="field">Una nota (facoltativo)
-        <input class="field__input" type="text" id="appointment-note" maxlength="80"
-          placeholder="Es. portare le analisi">
+        <input class="field__input" type="text" id="appointment-note" maxlength="80" placeholder="Es. portare le analisi">
       </label>
 
-      <p class="dialog__hint dialog__hint--short" id="appointment-hint">Ti avviso la sera prima e un'ora e mezza prima.
-      </p>
+      <p class="dialog__hint dialog__hint--short" id="appointment-hint">Ti avviso la sera prima e un'ora e mezza prima.</p>
 
       <div class="dialog__buttons">
         <button type="button" class="dialog__button" id="appointment-cancel">Annulla</button>
         <button type="submit" class="dialog__button dialog__button--primary">Salva</button>
       </div>
       <div class="dialog__buttons">
-        <button type="button" class="dialog__button dialog__button--danger" id="appointment-delete"
-          hidden>Elimina</button>
+        <button type="button" class="dialog__button dialog__button--danger" id="appointment-delete" hidden>Elimina</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- === FINESTRA "CICLO" === -->
+  <dialog class="dialog" id="cycle-dialog" aria-labelledby="cycle-title">
+    <form id="cycle-form">
+      <h2 class="dialog__title" id="cycle-title">Nuovo ciclo</h2>
+
+      <label class="field">Come si chiama
+        <input class="field__input" type="text" id="cycle-name" maxlength="40" required placeholder="Es. Ciclo della dermatologa">
+      </label>
+
+      <label class="field">Primo giorno del ciclo
+        <input class="field__input" type="date" id="cycle-start" required>
+      </label>
+
+      <p class="choice-title">Le fasi, in ordine (finita l'ultima si ricomincia dalla prima)</p>
+      <div id="cycle-phases"></div>
+      <button type="button" class="small-button small-button--spaced" id="cycle-add-phase">+ Aggiungi una fase</button>
+
+      <p class="dialog__hint dialog__hint--short" id="cycle-hint">Scrivi quello che ti ha indicato la dermatologa. I prodotti scelti in una fase si usano solo nei giorni di quella fase.</p>
+
+      <div class="dialog__buttons">
+        <button type="button" class="dialog__button" id="cycle-cancel">Annulla</button>
+        <button type="submit" class="dialog__button dialog__button--primary">Salva</button>
+      </div>
+      <div class="dialog__buttons">
+        <button type="button" class="dialog__button dialog__button--danger" id="cycle-delete" hidden>Elimina</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- === FINESTRA "CHAT" (assistente skincare) === -->
+  <dialog class="dialog chat-dialog" id="chat-dialog" aria-labelledby="chat-title">
+    <form class="chat-form" id="chat-form">
+      <h2 class="dialog__title" id="chat-title">Assistente skincare</h2>
+      <div class="chat-log" id="chat-log" aria-live="polite"></div>
+      <div class="chat-row">
+        <input class="field__input" type="text" id="chat-input" maxlength="500" autocomplete="off" placeholder="Es. cosa mi manca oggi?">
+        <button type="submit" class="dialog__button dialog__button--primary" id="chat-send">Invia</button>
+      </div>
+      <div class="dialog__buttons">
+        <button type="button" class="dialog__button" id="chat-close">Chiudi</button>
       </div>
     </form>
   </dialog>
@@ -1537,6 +941,8 @@
     const notifyButton = document.querySelector('#notify-button');
     const nextReminderText = document.querySelector('#next-reminder');
     const rulesBody = document.querySelector('#rules-body');
+    const myCyclesList = document.querySelector('#my-cycles-list');
+    const addCycleButton = document.querySelector('#add-cycle-button');
 
     // Finestra "Nuovo prodotto"
     const addDialog = document.querySelector('#add-dialog');
@@ -1575,36 +981,26 @@
       { id: 'contorno-occhi', name: 'Contorno occhi', icon: 'visibility', color: 'gold', freq: 'daily', when: 'both', avoid: [] },
       { id: 'crema-notte', name: 'Crema notte', icon: 'bedtime', color: 'pink', freq: 'daily', when: 'evening', avoid: [] },
       { id: 'balsamo-labbra', name: 'Balsamo labbra', icon: 'spa', color: 'gold', freq: 'daily', when: 'evening', avoid: [] },
-      {
-        id: 'retinolo', name: 'Retinolo', icon: 'auto_fix_high', color: 'pink', freq: 'weekly', when: 'evening',
+      { id: 'retinolo', name: 'Retinolo', icon: 'auto_fix_high', color: 'pink', freq: 'weekly', when: 'evening',
         perWeek: 2, preferred: [1, 4],
         boost: { needs: ['macchie', 'antieta'], perWeek: 3, preferred: [0, 2, 4] },
-        avoid: ['acidi', 'esfoliante', 'maschera-argilla']
-      },
-      {
-        id: 'acidi', name: 'Acido esfoliante (AHA/BHA)', icon: 'experiment', color: 'gold', freq: 'weekly', when: 'evening',
+        avoid: ['acidi', 'esfoliante', 'maschera-argilla'] },
+      { id: 'acidi', name: 'Acido esfoliante (AHA/BHA)', icon: 'experiment', color: 'gold', freq: 'weekly', when: 'evening',
         perWeek: 1, preferred: [3],
         boost: { needs: ['acne', 'macchie'], perWeek: 2, preferred: [3, 6] },
-        avoid: ['retinolo', 'esfoliante', 'maschera-argilla']
-      },
-      {
-        id: 'esfoliante', name: 'Esfoliante / scrub viso', icon: 'cleaning_services', color: 'pink', freq: 'weekly', when: 'evening',
+        avoid: ['retinolo', 'esfoliante', 'maschera-argilla'] },
+      { id: 'esfoliante', name: 'Esfoliante / scrub viso', icon: 'cleaning_services', color: 'pink', freq: 'weekly', when: 'evening',
         perWeek: 1, preferred: [2],
         boost: { needs: ['grassa', 'acne'], perWeek: 2, preferred: [2, 5] },
-        avoid: ['retinolo', 'acidi', 'maschera-argilla']
-      },
-      {
-        id: 'maschera-argilla', name: 'Maschera purificante (argilla)', icon: 'texture', color: 'gold', freq: 'weekly', when: 'evening',
+        avoid: ['retinolo', 'acidi', 'maschera-argilla'] },
+      { id: 'maschera-argilla', name: 'Maschera purificante (argilla)', icon: 'texture', color: 'gold', freq: 'weekly', when: 'evening',
         perWeek: 1, preferred: [6],
         boost: { needs: ['grassa'], perWeek: 2, preferred: [6, 3] },
-        avoid: ['retinolo', 'acidi', 'esfoliante']
-      },
-      {
-        id: 'maschera-idratante', name: 'Maschera idratante', icon: 'face', color: 'pink', freq: 'weekly', when: 'evening',
+        avoid: ['retinolo', 'acidi', 'esfoliante'] },
+      { id: 'maschera-idratante', name: 'Maschera idratante', icon: 'face', color: 'pink', freq: 'weekly', when: 'evening',
         perWeek: 1, preferred: [0],
         boost: { needs: ['secca'], perWeek: 2, preferred: [0, 3] },
-        avoid: []
-      },
+        avoid: [] },
       { id: 'scrub-capelli', name: 'Scrub capelli', icon: 'air', color: 'gold', freq: 'weekly', when: 'evening', fixedDays: [3], avoid: [] },
       { id: 'pennelli', name: 'Cambio pennelli', icon: 'brush', color: 'pink', freq: 'weekly', when: 'evening', fixedDays: [5], avoid: [] },
       { id: 'asciugamano', name: 'Cambio asciugamano', icon: 'dry_cleaning', color: 'gold', freq: 'weekly', when: 'evening', fixedDays: [6], avoid: [] },
@@ -1641,6 +1037,7 @@
     let armedDeleteId = '';                     // prodotto che aspetta la conferma di eliminazione
     let idCounter = 0;                          // serve a creare id sempre diversi
     let health = createEmptyHealth();           // sezione Salute: terapie, appuntamenti, acqua
+    let cycles = [];                            // cicli a fasi (esfoliazione, riparazione, pausa...)
 
     /* === SALVATAGGIO NEL BROWSER (localStorage) === */
     // Legge un valore salvato; se non c'è (o il browser lo blocca) restituisce quello di riserva
@@ -1868,10 +1265,12 @@
     // 'rolling' = 1 volta a settimana: il giorno lo scegli tu e la settimana riparte da quando lo segni
     // 'weekly' = 2-3 volte a settimana: i giorni li sceglie l'app
     // 'asNeeded' = quando capita
+    // 'cycle' = fa parte di un ciclo a fasi: si usa solo nei giorni delle fasi in cui è inserito
     function getEffectiveKind(product) {
       const type = getType(product.type);
 
       if (type.freq === 'asNeeded') { return 'asNeeded'; }
+      if (isProductInCycle(product.id)) { return 'cycle'; }
       if (type.fixedDays) { return 'rolling'; }
       if (product.freq === 'daily') { return 'daily'; }
       if (product.freq === '1' || product.freq === '2' || product.freq === '3') {
@@ -2011,6 +1410,17 @@
           return; // oggi non è un giorno di questo prodotto
         }
 
+        // Prodotto in un ciclo: c'è solo se in questo giorno è attiva una fase che lo contiene
+        let phaseInfo = null;
+        if (kind === 'cycle') {
+          phaseInfo = getCyclePhasesForDay(dayNumber).find(function (info) {
+            return info.phase.productIds.includes(product.id);
+          });
+          if (phaseInfo === undefined) {
+            return;
+          }
+        }
+
         // "1 volta a settimana": conta il giorno scelto da te e l'ultima volta che lo hai segnato
         let lateSince = 0;
         if (kind === 'rolling') {
@@ -2039,7 +1449,8 @@
             moment: moment,
             time: time,
             lateSince: lateSince,
-            warnWith: []
+            warnWith: [],
+            phase: phaseInfo   // la fase del ciclo (null se il prodotto non è in un ciclo)
           });
         });
       });
@@ -2113,6 +1524,9 @@
       }
       if (kind === 'daily') {
         return 'Ogni giorno, ' + momentText(type);
+      }
+      if (kind === 'cycle') {
+        return 'Nel ciclo ' + getProductCycleText(product.id) + ', ' + momentText(type);
       }
       if (kind === 'rolling') {
         const nextDue = getNextDue(product);
@@ -2192,6 +1606,11 @@
       card.className = 'product';
       card.classList.toggle('is-done', isDone);
 
+      // Prodotto di un ciclo: bordo del colore della fase
+      if (item.phase) {
+        card.classList.add('product--phase', 'phase--' + item.phase.phase.color);
+      }
+
       if (isToday) {
         const label = document.createElement('label');
         label.className = 'check';
@@ -2218,6 +1637,9 @@
       const meta = document.createElement('p');
       meta.className = 'product__meta';
       meta.textContent = item.time + ' · ' + item.type.name;
+      if (item.phase) {
+        meta.textContent = meta.textContent + ' · ' + item.phase.phase.name;
+      }
       if (item.lateSince > 0) {
         meta.textContent = meta.textContent + ' · in ritardo da ' + formatDayNumber(item.lateSince);
       }
@@ -2276,6 +1698,7 @@
         title.classList.toggle('agenda__title--today', offset === 0);
         title.textContent = getDayLabel(offset, date);
         section.appendChild(title);
+        appendPhaseChips(section, getDayNumber(date));   // fase del ciclo di quel giorno
 
         if (items.length === 0) {
           const empty = document.createElement('p');
@@ -2422,6 +1845,11 @@
         if (getCalendarEntries(dayNumber, week).length === 0) {
           dot.classList.add('calendar__dot--none');
         }
+        // Se il giorno è in una fase di un ciclo, il puntino ha il colore della fase (anche nei giorni di pausa)
+        const phaseInfos = getCyclePhasesForDay(dayNumber);
+        if (phaseInfos.length > 0) {
+          dot.classList.add('phase--' + phaseInfos[0].phase.color);
+        }
 
         button.appendChild(number);
         button.appendChild(dot);
@@ -2444,6 +1872,7 @@
       title.textContent = capitalize(formatDayNumber(calendarSelected));
       if (calendarSelected === todayNumber) { title.textContent = 'Oggi · ' + title.textContent; }
       calendarDetail.appendChild(title);
+      appendPhaseChips(calendarDetail, calendarSelected);   // fase del ciclo di quel giorno
 
       // Giorno passato: puoi correggerlo (per esempio se hai fatto la routine dopo mezzanotte)
       if (calendarSelected < todayNumber) {
@@ -2770,6 +2199,7 @@
       renderAgenda(week);
       renderHistory();
       renderCalendar();
+      renderCycleList();
       renderProductList(week);
       updateProgress(week);
       renderHealth();
@@ -3047,6 +2477,7 @@
           return item.id !== productId;
         });
         saveProducts();
+        removeProductFromCycles(productId);   // se era in un ciclo, lo toglie anche da lì
         armedDeleteId = '';
         renderAll();
         return;
@@ -3067,6 +2498,555 @@
 
     myProductsList.addEventListener('change', handleProductListChange);
     myProductsList.addEventListener('click', handleProductListClick);
+
+    /* === CICLI A FASI === */
+    // Un ciclo è una sequenza di fasi che si ripete da sola, per esempio:
+    // 5 giorni di esfoliazione, 2 di riparazione, 3 di pausa, poi si ricomincia.
+    // Forma: { id, name, startDay, phases: [{ id, name, days, color, productIds: [] }] }
+    const phaseColors = [
+      { id: 'rose', name: 'Rosa' },
+      { id: 'gold', name: 'Oro' },
+      { id: 'green', name: 'Verde' },
+      { id: 'blue', name: 'Azzurro' },
+      { id: 'purple', name: 'Viola' },
+      { id: 'gray', name: 'Grigio' }
+    ];
+
+    const cycleDialog = document.querySelector('#cycle-dialog');
+    const cycleForm = document.querySelector('#cycle-form');
+    const cycleTitle = document.querySelector('#cycle-title');
+    const cycleName = document.querySelector('#cycle-name');
+    const cycleStart = document.querySelector('#cycle-start');
+    const cyclePhases = document.querySelector('#cycle-phases');
+    const cycleHint = document.querySelector('#cycle-hint');
+    const cycleDelete = document.querySelector('#cycle-delete');
+    let editingCycleId = '';
+    let draftPhases = [];   // le fasi mostrate nella finestra mentre si modificano
+
+    function saveCycles() { writeJson('care2-cycles', cycles); touchSaved(); }
+
+    // Rende "pulito" quello che arriva dal telefono o dal cloud
+    function normalizeCycles(saved) {
+      if (!Array.isArray(saved)) { return []; }
+      const result = [];
+      saved.forEach(function (cycle) {
+        if (!cycle || !Array.isArray(cycle.phases) || cycle.phases.length === 0) { return; }
+        result.push({
+          id: String(cycle.id),
+          name: String(cycle.name || 'Ciclo'),
+          startDay: Number(cycle.startDay) || getTodayNumber(),
+          phases: cycle.phases.map(function (phase, index) {
+            return {
+              id: String(phase.id || 'f' + index),
+              name: String(phase.name || 'Fase'),
+              days: Math.min(60, Math.max(1, Math.round(Number(phase.days) || 1))),
+              color: phaseColors.some(function (c) { return c.id === phase.color; }) ? phase.color : 'rose',
+              productIds: Array.isArray(phase.productIds) ? phase.productIds.map(String) : []
+            };
+          })
+        });
+      });
+      return result;
+    }
+
+    function getCycleLength(cycle) {
+      return cycle.phases.reduce(function (sum, phase) { return sum + phase.days; }, 0);
+    }
+
+    // In quale fase è il ciclo in un certo giorno? (null se non è ancora iniziato)
+    function getCyclePhaseOn(cycle, dayNumber) {
+      if (dayNumber < cycle.startDay) { return null; }
+      let position = (dayNumber - cycle.startDay) % getCycleLength(cycle);
+      for (let index = 0; index < cycle.phases.length; index++) {
+        const phase = cycle.phases[index];
+        if (position < phase.days) {
+          return { cycle: cycle, phase: phase, dayInPhase: position + 1, total: phase.days };
+        }
+        position = position - phase.days;
+      }
+      return null;
+    }
+
+    // Le fasi attive in un giorno (una per ogni ciclo già iniziato)
+    function getCyclePhasesForDay(dayNumber) {
+      const result = [];
+      cycles.forEach(function (cycle) {
+        const info = getCyclePhaseOn(cycle, dayNumber);
+        if (info !== null) { result.push(info); }
+      });
+      return result;
+    }
+
+    function isProductInCycle(productId) {
+      return cycles.some(function (cycle) {
+        return cycle.phases.some(function (phase) { return phase.productIds.includes(productId); });
+      });
+    }
+
+    // Per la descrizione di un prodotto: "Ciclo X (fase A, fase B)"
+    function getProductCycleText(productId) {
+      const parts = [];
+      cycles.forEach(function (cycle) {
+        const names = cycle.phases.filter(function (phase) {
+          return phase.productIds.includes(productId);
+        }).map(function (phase) { return phase.name; });
+        if (names.length > 0) { parts.push(cycle.name + ' (' + names.join(', ') + ')'); }
+      });
+      return parts.join(' + ');
+    }
+
+    function removeProductFromCycles(productId) {
+      let changed = false;
+      cycles.forEach(function (cycle) {
+        cycle.phases.forEach(function (phase) {
+          if (phase.productIds.includes(productId)) {
+            phase.productIds = phase.productIds.filter(function (id) { return id !== productId; });
+            changed = true;
+          }
+        });
+      });
+      if (changed) { saveCycles(); }
+    }
+
+    // Aggiunge sotto il titolo di un giorno i "chip" colorati con la fase del ciclo
+    function appendPhaseChips(parent, dayNumber) {
+      const infos = getCyclePhasesForDay(dayNumber);
+      if (infos.length === 0) { return; }
+      const row = document.createElement('div');
+      row.className = 'phase-row';
+      infos.forEach(function (info) {
+        const chip = document.createElement('span');
+        chip.className = 'phase-chip phase--' + info.phase.color;
+        chip.textContent = info.phase.name + ' · giorno ' + info.dayInPhase + ' di ' + info.total;
+        row.appendChild(chip);
+      });
+      parent.appendChild(row);
+    }
+
+    /* --- Elenco "I miei cicli" --- */
+    function renderCycleList() {
+      myCyclesList.innerHTML = '';
+
+      if (cycles.length === 0) {
+        const empty = document.createElement('li');
+        empty.className = 'empty-message';
+        empty.textContent = 'Nessun ciclo. Servono per alternare fasi, per esempio esfoliazione, riparazione e pausa.';
+        myCyclesList.appendChild(empty);
+        return;
+      }
+
+      const todayNumber = getTodayNumber();
+      cycles.forEach(function (cycle) {
+        const item = document.createElement('li');
+        item.className = 'product';
+        item.style.flexWrap = 'wrap';
+
+        const info = document.createElement('div');
+        info.className = 'product__info';
+
+        const name = document.createElement('p');
+        name.className = 'product__name';
+        name.textContent = cycle.name;
+        info.appendChild(name);
+
+        const chips = document.createElement('div');
+        chips.className = 'phase-row';
+        cycle.phases.forEach(function (phase) {
+          const chip = document.createElement('span');
+          chip.className = 'phase-chip phase--' + phase.color;
+          chip.textContent = phase.name + ' · ' + phase.days + 'g';
+          chips.appendChild(chip);
+        });
+        info.appendChild(chips);
+
+        const today = getCyclePhaseOn(cycle, todayNumber);
+        const meta = document.createElement('p');
+        meta.className = 'product__meta';
+        if (today === null) {
+          meta.textContent = 'Inizia il ' + dayNumberToDate(cycle.startDay).getUTCDate() + '/' + (dayNumberToDate(cycle.startDay).getUTCMonth() + 1);
+        } else {
+          meta.textContent = 'Oggi: ' + today.phase.name + ', giorno ' + today.dayInPhase + ' di ' + today.total;
+        }
+        info.appendChild(meta);
+        item.appendChild(info);
+
+        const restart = document.createElement('button');
+        restart.type = 'button';
+        restart.className = 'small-button';
+        restart.dataset.restartCycle = cycle.id;
+        restart.textContent = 'Ricomincia da oggi';
+        item.appendChild(restart);
+
+        const edit = document.createElement('button');
+        edit.type = 'button';
+        edit.className = 'small-button';
+        edit.dataset.editCycle = cycle.id;
+        edit.textContent = 'Modifica';
+        item.appendChild(edit);
+
+        myCyclesList.appendChild(item);
+      });
+    }
+
+    function refreshAfterCycleChange() {
+      saveCycles();
+      renderAll();
+      checkReminders();
+    }
+
+    myCyclesList.addEventListener('click', function (event) {
+      const editButton = event.target.closest('[data-edit-cycle]');
+      if (editButton) { openCycleDialog(editButton.dataset.editCycle); return; }
+      const restartButton = event.target.closest('[data-restart-cycle]');
+      if (restartButton) {
+        const cycle = cycles.find(function (c) { return c.id === restartButton.dataset.restartCycle; });
+        if (cycle) { cycle.startDay = getTodayNumber(); refreshAfterCycleChange(); }
+      }
+    });
+    addCycleButton.addEventListener('click', function () { openCycleDialog(''); });
+
+    /* --- Finestra del ciclo --- */
+    function createDraftPhase(name, days, color) {
+      idCounter = idCounter + 1;
+      return { id: 'f' + Date.now() + 'x' + idCounter, name: name, days: days, color: color, productIds: [] };
+    }
+
+    function openCycleDialog(cycleId) {
+      const cycle = cycles.find(function (c) { return c.id === cycleId; });
+
+      editingCycleId = cycle === undefined ? '' : cycle.id;
+      cycleTitle.textContent = cycle === undefined ? 'Nuovo ciclo' : 'Modifica ciclo';
+      cycleHint.textContent = 'Scrivi quello che ti ha indicato la dermatologa. I prodotti scelti in una fase si usano solo nei giorni di quella fase.';
+      resetDeleteButton(cycleDelete);
+      cycleDelete.hidden = cycle === undefined;
+
+      if (cycle === undefined) {
+        cycleName.value = '';
+        cycleStart.value = dayNumberToInputValue(getTodayNumber());
+        draftPhases = [
+          createDraftPhase('Esfoliazione', 5, 'rose'),
+          createDraftPhase('Riparazione', 2, 'green'),
+          createDraftPhase('Pausa', 3, 'gray')
+        ];
+      } else {
+        cycleName.value = cycle.name;
+        cycleStart.value = dayNumberToInputValue(cycle.startDay);
+        draftPhases = cycle.phases.map(function (phase) {
+          return Object.assign({}, phase, { productIds: phase.productIds.slice() });
+        });
+      }
+
+      renderDraftPhases();
+      cycleDialog.showModal();
+      cycleName.focus();
+    }
+
+    function renderDraftPhases() {
+      cyclePhases.innerHTML = '';
+      // Solo i prodotti "normali": quelli "quando capita" non hanno un giorno fisso
+      const choosable = products.filter(function (product) {
+        return getType(product.type).freq !== 'asNeeded';
+      });
+
+      draftPhases.forEach(function (phase, index) {
+        const box = document.createElement('div');
+        box.className = 'phase-edit phase--' + phase.color;
+        box.dataset.index = String(index);
+
+        const top = document.createElement('div');
+        top.className = 'phase-edit__top';
+
+        const nameInput = document.createElement('input');
+        nameInput.type = 'text';
+        nameInput.className = 'field__input';
+        nameInput.maxLength = 30;
+        nameInput.value = phase.name;
+        nameInput.dataset.field = 'name';
+        nameInput.setAttribute('aria-label', 'Nome della fase');
+        top.appendChild(nameInput);
+
+        const daysInput = document.createElement('input');
+        daysInput.type = 'number';
+        daysInput.className = 'field__input phase-days-input';
+        daysInput.min = '1';
+        daysInput.max = '60';
+        daysInput.value = String(phase.days);
+        daysInput.dataset.field = 'days';
+        daysInput.setAttribute('aria-label', 'Quanti giorni dura la fase');
+        top.appendChild(daysInput);
+
+        const unit = document.createElement('span');
+        unit.className = 'phase-edit__unit';
+        unit.textContent = 'giorni';
+        top.appendChild(unit);
+        box.appendChild(top);
+
+        const swatches = document.createElement('div');
+        swatches.className = 'phase-swatches';
+        phaseColors.forEach(function (color) {
+          const swatch = document.createElement('button');
+          swatch.type = 'button';
+          swatch.className = 'phase-swatch phase--' + color.id;
+          swatch.classList.toggle('is-selected', color.id === phase.color);
+          swatch.dataset.color = color.id;
+          swatch.setAttribute('aria-label', 'Colore ' + color.name);
+          swatches.appendChild(swatch);
+        });
+        box.appendChild(swatches);
+
+        if (choosable.length === 0) {
+          const none = document.createElement('p');
+          none.className = 'product__meta';
+          none.textContent = 'Aggiungi prima dei prodotti, poi potrai sceglierli qui.';
+          box.appendChild(none);
+        }
+        choosable.forEach(function (product) {
+          const label = document.createElement('label');
+          label.className = 'pick';
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.dataset.productId = product.id;
+          checkbox.checked = phase.productIds.includes(product.id);
+          label.appendChild(checkbox);
+          label.appendChild(document.createTextNode(product.name));
+          box.appendChild(label);
+        });
+
+        const tools = document.createElement('div');
+        tools.className = 'phase-edit__tools';
+        tools.appendChild(createActionButton('↑', 'phase-up'));
+        tools.appendChild(createActionButton('↓', 'phase-down'));
+        tools.appendChild(createActionButton('Togli fase', 'phase-remove'));
+        box.appendChild(tools);
+
+        cyclePhases.appendChild(box);
+      });
+    }
+
+    // Quello che è scritto nella finestra torna nelle fasi "bozza"
+    function readPhaseInputs() {
+      cyclePhases.querySelectorAll('.phase-edit').forEach(function (box) {
+        const phase = draftPhases[Number(box.dataset.index)];
+        phase.name = box.querySelector('[data-field=name]').value;
+        phase.days = Math.min(60, Math.max(1, Math.round(Number(box.querySelector('[data-field=days]').value) || 1)));
+        phase.productIds = [];
+        box.querySelectorAll('input[type=checkbox]').forEach(function (checkbox) {
+          if (checkbox.checked) { phase.productIds.push(checkbox.dataset.productId); }
+        });
+      });
+    }
+
+    cyclePhases.addEventListener('click', function (event) {
+      const box = event.target.closest('.phase-edit');
+      if (!box) { return; }
+      const index = Number(box.dataset.index);
+      const swatch = event.target.closest('[data-color]');
+      const action = event.target.closest('[data-action]');
+      if (!swatch && !action) { return; }
+
+      readPhaseInputs();
+      if (swatch) {
+        draftPhases[index].color = swatch.dataset.color;
+      } else if (action.dataset.action === 'phase-remove') {
+        if (draftPhases.length > 1) { draftPhases.splice(index, 1); }
+      } else if (action.dataset.action === 'phase-up' && index > 0) {
+        draftPhases.splice(index - 1, 0, draftPhases.splice(index, 1)[0]);
+      } else if (action.dataset.action === 'phase-down' && index < draftPhases.length - 1) {
+        draftPhases.splice(index + 1, 0, draftPhases.splice(index, 1)[0]);
+      }
+      renderDraftPhases();
+    });
+
+    document.querySelector('#cycle-add-phase').addEventListener('click', function () {
+      readPhaseInputs();
+      if (draftPhases.length < 8) {
+        draftPhases.push(createDraftPhase('Nuova fase', 3, 'blue'));
+        renderDraftPhases();
+      }
+    });
+
+    cycleForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      readPhaseInputs();
+
+      const name = cycleName.value.trim();
+      if (name === '' || cycleStart.value === '') { return; }
+      draftPhases.forEach(function (phase) {
+        phase.name = phase.name.trim() === '' ? 'Fase' : phase.name.trim();
+      });
+
+      const values = {
+        name: name,
+        startDay: inputValueToDayNumber(cycleStart.value),
+        phases: draftPhases.map(function (phase) { return Object.assign({}, phase); })
+      };
+
+      const existing = cycles.find(function (c) { return c.id === editingCycleId; });
+      if (existing !== undefined) {
+        Object.assign(existing, values);
+      } else {
+        idCounter = idCounter + 1;
+        cycles.push(Object.assign({ id: 'c' + Date.now() + 'x' + idCounter }, values));
+      }
+
+      cycleDialog.close();
+      refreshAfterCycleChange();
+    });
+
+    // Elimina in due passaggi: il primo tocco chiede conferma
+    cycleDelete.addEventListener('click', function () {
+      if (!cycleDelete.classList.contains('is-armed')) {
+        cycleDelete.classList.add('is-armed');
+        cycleDelete.textContent = 'Confermi? Tocca ancora';
+        return;
+      }
+      cycles = cycles.filter(function (c) { return c.id !== editingCycleId; });
+      cycleDialog.close();
+      refreshAfterCycleChange();
+    });
+    document.querySelector('#cycle-cancel').addEventListener('click', function () { cycleDialog.close(); });
+
+    /* === CHAT CON L'ASSISTENTE (solo skincare) === */
+    // Indirizzo del Worker di Cloudflare (lo stesso delle notifiche), senza "/" finale
+    const CHAT_URL = 'https://bambocchan-notifiche.giancarlo-zocco00.workers.dev';
+
+    const chatDialog = document.querySelector('#chat-dialog');
+    const chatForm = document.querySelector('#chat-form');
+    const chatLog = document.querySelector('#chat-log');
+    const chatInput = document.querySelector('#chat-input');
+    const chatSend = document.querySelector('#chat-send');
+    let chatMessages = [];      // la conversazione ({role: 'user' | 'model', text})
+    let chatBusy = false;
+
+    function addChatBubble(kind, text) {
+      const bubble = document.createElement('p');
+      bubble.className = 'chat-bubble chat-bubble--' + kind;
+      bubble.textContent = text;
+      chatLog.appendChild(bubble);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    // Riassunto della SOLA skincare che viene mandato all'assistente (la Salute non c'entra mai)
+    function buildChatContext() {
+      const now = new Date();
+      const week = planWeek();
+      const dateKey = getDateKey(now);
+      const doneIds = (doneLog[dateKey] || []).map(function (entry) { return entry.itemId; });
+      const lines = [];
+
+      lines.push('Adesso: ' + now.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }) +
+        ', ore ' + now.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }));
+
+      lines.push('Cosa è previsto OGGI (id | nome | quando | stato):');
+      const items = getItemsForDate(now, week);
+      if (items.length === 0) { lines.push('- niente in programma'); }
+      items.forEach(function (item) {
+        let text = '- ' + item.id + ' | ' + item.name + ' | ' + item.time;
+        if (item.phase) { text += ' | fase ' + item.phase.phase.name; }
+        text += ' | ' + (doneIds.includes(item.id) ? 'FATTO' : 'DA FARE');
+        if (item.lateSince > 0) { text += ' (in ritardo)'; }
+        lines.push(text);
+      });
+
+      const phases = getCyclePhasesForDay(getTodayNumber());
+      if (phases.length > 0) {
+        lines.push('Cicli: ' + phases.map(function (info) {
+          return info.cycle.name + ' = ' + info.phase.name + ', giorno ' + info.dayInPhase + ' di ' + info.total;
+        }).join('; '));
+      }
+
+      lines.push('Tutti i prodotti:');
+      products.forEach(function (product) {
+        lines.push('- ' + product.name + ': ' + describeSchedule(product));
+      });
+      return lines.join('\n');
+    }
+
+    // Esegue le azioni chieste dall'assistente (solo voci previste oggi, controllate qui nell'app)
+    function applyChatActions(actions) {
+      const notes = [];
+      const today = new Date();
+      const todayItems = getItemsForDate(today, planWeek());
+
+      actions.forEach(function (action) {
+        const item = todayItems.find(function (candidate) { return candidate.id === action.itemId; });
+        if (item === undefined) { return; }
+
+        setItemDone(getDateKey(today), item, action.done);
+        const product = getProductById(item.productId);
+        if (getEffectiveKind(product) === 'rolling') { applyRollingDone(product, action.done); }
+        notes.push((action.done ? 'Segnato come fatto: ' : 'Spunta tolta: ') + item.name);
+      });
+
+      if (notes.length > 0) {
+        renderAll();
+        updateNextReminder(planWeek());
+      }
+      return notes;
+    }
+
+    async function sendChatMessage(text) {
+      if (chatBusy) { return; }
+      if (CHAT_URL.startsWith('INCOLLA')) {
+        addChatBubble('note', 'Manca l\'indirizzo del Worker nell\'app.');
+        return;
+      }
+      const token = window.appBridge && window.appBridge.getIdToken ? await window.appBridge.getIdToken() : null;
+      if (!token) {
+        addChatBubble('note', 'Per usare l\'assistente devi prima accedere con il tuo account (dal profilo).');
+        return;
+      }
+
+      chatBusy = true;
+      chatSend.disabled = true;
+      chatMessages.push({ role: 'user', text: text });
+      addChatBubble('me', text);
+      addChatBubble('note', '...');
+      const waiting = chatLog.lastElementChild;
+
+      try {
+        const response = await fetch(CHAT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: JSON.stringify({ messages: chatMessages.slice(-12), context: buildChatContext() })
+        });
+        const data = await response.json();
+        waiting.remove();
+
+        if (!response.ok) {
+          addChatBubble('note', data.error || 'Qualcosa è andato storto.');
+        } else {
+          const notes = applyChatActions(data.actions || []);
+          const reply = data.reply || (notes.length > 0 ? 'Fatto!' : 'Non ho capito, puoi ripeterlo?');
+          chatMessages.push({ role: 'model', text: reply });
+          addChatBubble('bot', reply);
+          notes.forEach(function (note) { addChatBubble('note', note); });
+        }
+      } catch (error) {
+        waiting.remove();
+        addChatBubble('note', 'Manca la connessione internet.');
+      }
+
+      chatBusy = false;
+      chatSend.disabled = false;
+      chatInput.focus();
+    }
+
+    document.querySelector('#chat-open-button').addEventListener('click', function () {
+      if (chatLog.children.length === 0) {
+        addChatBubble('bot', 'salve, cucciola! Chiedimi pure della tua routine, per esempio "cosa mi manca oggi?".');
+      }
+      chatDialog.showModal();
+      chatInput.focus();
+    });
+    document.querySelector('#chat-close').addEventListener('click', function () { chatDialog.close(); });
+    chatForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const text = chatInput.value.trim();
+      if (text === '') { return; }
+      chatInput.value = '';
+      sendChatMessage(text);
+    });
 
     /* === NUOVO PRODOTTO === */
     // Riempie il menu dei tipi di prodotto
@@ -4783,6 +4763,7 @@
       products = readJson('care2-products', []);
       doneLog = readJson('care2-log', {});
       health = normalizeHealth(readJson('care2-health', {}));
+      cycles = normalizeCycles(readJson('care2-cycles', []));
     }
 
     /* === PONTE VERSO IL CLOUD === */
@@ -4801,7 +4782,7 @@
         if (health.taken[key] !== undefined) { recentHealth.taken[key] = health.taken[key]; }
         if (health.water[key] !== undefined) { recentHealth.water[key] = health.water[key]; }
       }
-      return { products: products, profile: profile, log: recentLog, health: recentHealth };
+      return { products: products, profile: profile, log: recentLog, health: recentHealth, cycles: cycles };
     }
 
     function setCloudData(data) {
@@ -4810,6 +4791,8 @@
       writeJson('care2-log', data.log || {});
       // I dati vecchi nel cloud non hanno la salute: in quel caso teniamo quella del dispositivo
       if (data.health !== undefined) { writeJson('care2-health', data.health); }
+      // Lo stesso per i cicli: nei dati vecchi non ci sono
+      if (data.cycles !== undefined) { writeJson('care2-cycles', data.cycles); }
       loadSavedData();
       applyTheme(profile.theme);
       renderAvatar();
@@ -4909,6 +4892,11 @@
     const authMessage = document.querySelector('#auth-message');
 
     let currentUser = null;
+
+    // La chat dell'assistente chiede qui il "biglietto" dell'utente collegato (serve al Worker per sapere chi è)
+    window.appBridge.getIdToken = function () {
+      return currentUser === null ? Promise.resolve(null) : currentUser.getIdToken();
+    };
     let lastSentAt = 0;       // ultimo promemoria già mandato dal server
     let syncTimer = null;
 
@@ -4984,6 +4972,7 @@
         profile: data.profile,
         log: data.log,
         health: data.health,
+        cycles: data.cycles,
         reminders: reminders,
         nextAt: reminders.length > 0 ? reminders[0].at : 9000000000000000,
         updatedAt: updatedAt
@@ -5014,12 +5003,12 @@
     function scheduleSync() {
       if (currentUser === null) { return; }
       clearTimeout(syncTimer);
-      syncTimer = setTimeout(function () { pushToCloud().catch(function () { }); }, 1500);
+      syncTimer = setTimeout(function () { pushToCloud().catch(function () {}); }, 1500);
     }
 
     window.addEventListener('app-saved', scheduleSync);
     document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'visible') { pullFromCloud().catch(function () { }); }
+      if (document.visibilityState === 'visible') { pullFromCloud().catch(function () {}); }
     });
 
     /* === NOTIFICHE AD APP CHIUSA === */
@@ -5039,7 +5028,7 @@
             return setDoc(userDoc(), { tokens: arrayUnion(token) }, { merge: true });
           }
         });
-      }).catch(function () { });
+      }).catch(function () {});
     }
 
     window.addEventListener('notify-granted', registerPush);
@@ -5050,10 +5039,9 @@
       showAccountState();
 
       if (user !== null) {
-        pullFromCloud().then(registerPush).catch(function () { });
+        pullFromCloud().then(registerPush).catch(function () {});
       }
     });
   </script>
 </body>
-
 </html>
