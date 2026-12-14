@@ -2959,6 +2959,14 @@
         lines.push(text);
       });
 
+      // I prossimi giorni (solo da leggere): così può dire quando tocca a un prodotto non previsto oggi
+      for (let offset = 1; offset <= 3; offset++) {
+        const nextDate = getDateWithOffset(offset);
+        const names = getItemsForDate(nextDate, week).map(function (item) { return item.name + ' (' + item.time + ')'; });
+        lines.push('Tra ' + offset + (offset === 1 ? ' giorno' : ' giorni') + ' (' + getDayLabel(offset, nextDate) + '): ' +
+          (names.length > 0 ? names.join(', ') : 'niente in programma'));
+      }
+
       const phases = getCyclePhasesForDay(getTodayNumber());
       if (phases.length > 0) {
         lines.push('Cicli: ' + phases.map(function (info) {
@@ -2968,7 +2976,7 @@
 
       lines.push('Tutti i prodotti:');
       products.forEach(function (product) {
-        lines.push('- ' + product.name + ': ' + describeSchedule(product));
+        lines.push('- ' + product.name + ': ' + describeSchedule(product, week));
       });
       return lines.join('\n');
     }
