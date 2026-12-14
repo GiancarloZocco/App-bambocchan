@@ -560,7 +560,16 @@
     .phase-edit__tools { display: flex; justify-content: flex-end; gap: 4px; margin-top: 6px; }
 
     /* === CHAT CON L'ASSISTENTE (solo skincare) === */
-    .chat-open { margin: 0 0 14px; }
+    /* Pulsante tondo e discreto, in basso a destra (resta dentro la colonna dell'app anche sui schermi larghi) */
+    .chat-open {
+      position: fixed; bottom: 18px; right: max(16px, calc(50vw - 194px));
+      z-index: 5; width: 52px; height: 52px; padding: 0;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      background: var(--color-rose); color: var(--color-on-accent);
+      box-shadow: var(--shadow-button);
+    }
+    .chat-open .material-symbols-rounded { font-size: 26px; }
     .chat-dialog { height: min(80vh, 640px); }
     .chat-form { display: flex; flex-direction: column; height: 100%; }
     .chat-log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 4px 2px 8px; }
@@ -611,8 +620,10 @@
         <div class="progress__bar" id="progress-bar"></div>
       </section>
 
-      <!-- === CHAT CON L'ASSISTENTE: vede e segna solo la skincare === -->
-      <button class="add-button chat-open" id="chat-open-button">Chiedi all'assistente</button>
+      <!-- === CHAT CON L'ASSISTENTE: pulsante tondo che apre il pop-up (vede e segna solo la skincare) === -->
+      <button class="chat-open" id="chat-open-button" aria-label="Chiedi ad Axton">
+        <span class="material-symbols-rounded">chat_bubble</span>
+      </button>
 
       <!-- === SCHEDE: Agenda (prossimi giorni) e Storico (cosa hai già fatto) === -->
       <div class="tabs" aria-label="Scegli la vista">
@@ -908,7 +919,7 @@
   <!-- === FINESTRA "CHAT" (assistente skincare) === -->
   <dialog class="dialog chat-dialog" id="chat-dialog" aria-labelledby="chat-title">
     <form class="chat-form" id="chat-form">
-      <h2 class="dialog__title" id="chat-title">Assistente skincare</h2>
+      <h2 class="dialog__title" id="chat-title">Axton</h2>
       <div class="chat-log" id="chat-log" aria-live="polite"></div>
       <div class="chat-row">
         <input class="field__input" type="text" id="chat-input" maxlength="500" autocomplete="off" placeholder="Es. cosa mi manca oggi?">
@@ -2993,7 +3004,7 @@
       }
       const token = window.appBridge && window.appBridge.getIdToken ? await window.appBridge.getIdToken() : null;
       if (!token) {
-        addChatBubble('note', 'Per usare l\'assistente devi prima accedere con il tuo account (dal profilo).');
+        addChatBubble('note', 'Per parlare con Axton devi prima accedere con il tuo account (dal profilo).');
         return;
       }
 
@@ -3034,7 +3045,7 @@
 
     document.querySelector('#chat-open-button').addEventListener('click', function () {
       if (chatLog.children.length === 0) {
-        addChatBubble('bot', 'salve, cucciola! Chiedimi pure della tua routine, per esempio "cosa mi manca oggi?".');
+        addChatBubble('bot', 'salve, cucciola! Sono Axton. Chiedimi pure della tua routine, per esempio "cosa mi manca oggi?".');
       }
       chatDialog.showModal();
       chatInput.focus();
