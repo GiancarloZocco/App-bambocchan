@@ -79,7 +79,8 @@ function createEmptyHealth() {
     waterGoal: 8,           // bicchieri al giorno
     waterReminders: false,  // promemoria dell'acqua (spenti finché non li accende lei)
     quietDay: '',           // giorno in cui ha premuto "giornata no"
-    nana: null              // monete e cose comprate per Nana (vedi monete.js)
+    nana: null,             // monete e cose comprate per Nana (vedi monete.js)
+    period: null            // ciclo mestruale (vedi mestruo.js)
   };
 }
 
@@ -98,7 +99,8 @@ function normalizeHealth(saved) {
     waterGoal: goal >= 1 && goal <= 20 ? Math.round(goal) : empty.waterGoal,
     waterReminders: saved.waterReminders === true,
     quietDay: typeof saved.quietDay === 'string' ? saved.quietDay : '',
-    nana: normalizeNana(saved.nana)
+    nana: normalizeNana(saved.nana),
+    period: normalizePeriod(saved.period)
   };
 }
 
@@ -821,7 +823,7 @@ function renderHealth() {
 /* --- Cambio sezione e schede --- */
 function showSection(section) {
   sectionTabs.forEach(function (tab) {
-    const isActive = tab.dataset.section === section;
+    const isActive = tab.dataset.section === (section === 'period' ? 'beauty' : section);
     tab.classList.toggle('is-active', isActive);
     tab.setAttribute('aria-pressed', isActive ? 'true' : 'false');
   });
@@ -829,6 +831,7 @@ function showSection(section) {
   beautySection.hidden = section !== 'beauty';
   healthSection.hidden = section !== 'health';
   document.querySelector('#nana-section').hidden = section !== 'nana';
+  document.querySelector('#period-section').hidden = section !== 'period';
   document.dispatchEvent(new CustomEvent('sezione', { detail: section }));   // avvisa nana.js
   writeJson('care2-section', section);
 }

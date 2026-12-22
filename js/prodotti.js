@@ -130,6 +130,7 @@ function renderAll() {
   renderTips();
   updateProgress(week);
   renderHealth();
+  renderPeriod();   // ciclo mestruale (js/mestruo.js)
   updateNextReminder(week);
 }
 

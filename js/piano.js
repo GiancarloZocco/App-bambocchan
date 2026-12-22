@@ -266,6 +266,11 @@ function getItemsForDate(date, week) {
       return; // oggi non è un giorno di questo prodotto
     }
 
+    // Giorni del ciclo mestruale: qualche prodotto riposa (js/mestruo.js), ma quello già segnato resta
+    if (isRestingForPeriod(product, dayNumber) && !getMoments(type).some(function (moment) { return isItemDone(getDateKey(date), product.id + '_' + moment); })) {
+      return;
+    }
+
     // Prodotto in un ciclo: c'è solo se in questo giorno è attiva una fase che lo contiene
     let phaseInfo = null;
     if (kind === 'cycle') {
@@ -283,7 +288,7 @@ function getItemsForDate(date, week) {
       if (!isRollingDueOn(product, dayNumber, todayNumber)) {
         return;
       }
-      if (dayNumber === todayNumber && getNextDue(product) < todayNumber) {
+      if (dayNumber === todayNumber && getNextDue(product) < todayNumber && getPeriodOn(getNextDue(product)) === undefined) {
         lateSince = getNextDue(product); // è in ritardo: lo mostro finché non lo segni
       }
     }

@@ -19,7 +19,7 @@ function getCloudData() {
 
 // true = su questo telefono non c'è ancora niente di suo
 function isPhoneEmpty() {
-  return products.length === 0 && cycles.length === 0 && health.therapies.length === 0 && health.appointments.length === 0 &&
+  return products.length === 0 && cycles.length === 0 && health.therapies.length === 0 && health.appointments.length === 0 && getPeriod().starts.length === 0 &&
     Object.keys(doneLog).length === 0 && Object.keys(health.water).length === 0;
 }
 
@@ -38,7 +38,7 @@ function keepOldDays(fromCloud, fromPhone) {
 function setCloudData(data) {
   data = Object.assign({}, data, { log: keepOldDays(data.log, doneLog) });
   if (data.health) {
-    data.health = Object.assign({}, data.health, { taken: keepOldDays(data.health.taken, health.taken), water: keepOldDays(data.health.water, health.water), nana: mergeNana(data.health.nana, health.nana) });
+    data.health = Object.assign({}, data.health, { taken: keepOldDays(data.health.taken, health.taken), water: keepOldDays(data.health.water, health.water), nana: mergeNana(data.health.nana, health.nana), period: data.health.period || health.period });
   }
   writeJson('care2-products', data.products || []);
   writeJson('care2-profile', data.profile || {});
