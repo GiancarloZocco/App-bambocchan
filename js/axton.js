@@ -15,14 +15,14 @@ function addChatBubble(kind, text) {
   bubble.className = 'chat-bubble chat-bubble--' + kind;
   bubble.textContent = text;
 
-  // Le risposte di Axton hanno la sua foto accanto
+  // Le risposte di Axton hanno i loro ritratti accanto
   if (kind === 'bot') {
     const line = document.createElement('div');
     line.className = 'chat-line';
-    const avatar = document.createElement('img');
-    avatar.className = 'chat-avatar';
-    avatar.src = 'nana-chat.webp';
-    avatar.alt = '';
+    // Axton e Nana insieme
+    const avatar = document.createElement('span');
+    avatar.className = 'chat-duo';
+    avatar.innerHTML = '<img src="axton-chat.webp" alt=""><img src="nana-chat.webp" alt="">';
     line.appendChild(avatar);
     line.appendChild(bubble);
     chatLog.appendChild(line);

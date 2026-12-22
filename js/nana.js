@@ -24,7 +24,7 @@
     if (loaded[name] === undefined) {
       loaded[name] = new Promise(function (resolve, reject) {
         const script = document.createElement('script');
-        script.src = 'js/' + name + '.js?v=8';
+        script.src = 'js/' + name + '.js?v=9';
         script.onload = resolve;
         script.onerror = reject;
         document.head.appendChild(script);

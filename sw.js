@@ -15,7 +15,7 @@ firebase.initializeApp({
 
 const messaging = firebase.messaging();
 
-// Arriva un messaggio mentre l'app è chiusa: mostro la notifica con la tua foto
+// Arriva un messaggio mentre l'app è chiusa: mostro la notifica con Nana
 messaging.onBackgroundMessage(function (payload) {
   const data = payload.data || {};
   self.registration.showNotification(data.title || 'Bambocchan Care', {
@@ -26,12 +26,12 @@ messaging.onBackgroundMessage(function (payload) {
   });
 });
 
-const CACHE_NAME = 'bambocchan-care-v8';
+const CACHE_NAME = 'bambocchan-care-v9';
 
 // I file dell'app: li salvo subito, così funziona senza internet già dalla prima volta
 // Il numero dopo ?v= va alzato (qui, in index.html e in nana.js) a ogni aggiornamento
-const APP_FILES = ['./', 'index.html', 'stile.css?v=8', 'manifest.json', 'nunito.woff2', 'grenze.woff2', 'nana-chat.webp', 'nana-vera.webp', 'nana-cartone.webp', 'icon-192.png']
-  .concat(['dati', 'base', 'consigli', 'piano', 'agenda', 'calendario', 'prodotti', 'cicli', 'axton-veloce', 'axton', 'profilo', 'salute', 'notifiche', 'ponte', 'avvio', 'cloud', 'nana', 'nana-motore', 'nana-mesh', 'nana-accessori', 'nana-vera', 'nana-vera-mesh', 'nana-stanza', 'monete', 'negozio', 'costanza'].map(function (name) { return 'js/' + name + '.js?v=8'; }));
+const APP_FILES = ['./', 'index.html', 'stile.css?v=9', 'manifest.json', 'nunito.woff2', 'grenze.woff2', 'nana-chat.webp', 'axton-chat.webp', 'nana-vera.webp', 'nana-cartone.webp', 'icon-192.png']
+  .concat(['dati', 'base', 'consigli', 'piano', 'agenda', 'calendario', 'prodotti', 'cicli', 'axton-veloce', 'axton', 'profilo', 'salute', 'notifiche', 'ponte', 'avvio', 'cloud', 'nana', 'nana-motore', 'nana-mesh', 'nana-accessori', 'nana-vera', 'nana-vera-mesh', 'nana-stanza', 'monete', 'negozio', 'costanza'].map(function (name) { return 'js/' + name + '.js?v=9'; }));
 
 self.addEventListener('install', function (event) {
   event.waitUntil(caches.open(CACHE_NAME).then(function (cache) { return cache.addAll(APP_FILES); }).catch(function () {}));
