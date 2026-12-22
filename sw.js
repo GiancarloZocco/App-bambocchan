@@ -26,9 +26,15 @@ messaging.onBackgroundMessage(function (payload) {
   });
 });
 
-const CACHE_NAME = 'bambocchan-care-v3';
+const CACHE_NAME = 'bambocchan-care-v6';
 
-self.addEventListener('install', function () {
+// I file dell'app: li salvo subito, così funziona senza internet già dalla prima volta
+// Il numero dopo ?v= va alzato (qui, in index.html e in nana.js) a ogni aggiornamento
+const APP_FILES = ['./', 'index.html', 'stile.css?v=6', 'manifest.json', 'nunito.woff2', 'grenze.woff2', 'faccia.png', 'nana-vera.webp', 'nana-cartone.webp', 'icon-192.png']
+  .concat(['dati', 'base', 'consigli', 'piano', 'agenda', 'calendario', 'prodotti', 'cicli', 'axton-veloce', 'axton', 'profilo', 'salute', 'notifiche', 'ponte', 'avvio', 'cloud', 'nana', 'nana-motore', 'nana-mesh', 'nana-accessori', 'nana-vera', 'nana-vera-mesh', 'nana-stanza', 'monete', 'negozio', 'costanza'].map(function (name) { return 'js/' + name + '.js?v=6'; }));
+
+self.addEventListener('install', function (event) {
+  event.waitUntil(caches.open(CACHE_NAME).then(function (cache) { return cache.addAll(APP_FILES); }).catch(function () {}));
   self.skipWaiting();
 });
 
@@ -44,8 +50,10 @@ self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET' || !event.request.url.startsWith(self.location.origin)) { return; }
   event.respondWith(
     fetch(event.request).then(function (response) {
-      const copy = response.clone();
-      caches.open(CACHE_NAME).then(function (cache) { cache.put(event.request, copy); });
+      if (response.ok) {   // le pagine di errore non vanno salvate
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(function (cache) { cache.put(event.request, copy); });
+      }
       return response;
     }).catch(function () {
       return caches.match(event.request);
