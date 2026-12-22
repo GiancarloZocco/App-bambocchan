@@ -21,7 +21,7 @@ function addChatBubble(kind, text) {
     line.className = 'chat-line';
     const avatar = document.createElement('img');
     avatar.className = 'chat-avatar';
-    avatar.src = 'faccia.png';
+    avatar.src = 'nana-chat.webp';
     avatar.alt = '';
     line.appendChild(avatar);
     line.appendChild(bubble);
