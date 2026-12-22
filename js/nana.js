@@ -24,7 +24,7 @@
     if (loaded[name] === undefined) {
       loaded[name] = new Promise(function (resolve, reject) {
         const script = document.createElement('script');
-        script.src = 'js/' + name + '.js?v=6';
+        script.src = 'js/' + name + '.js?v=7';
         script.onload = resolve;
         script.onerror = reject;
         document.head.appendChild(script);
@@ -326,6 +326,7 @@
     return cat;
   }
 
+  let noReal = false;   // true = questo telefono non regge la realistica: uso la cartone
   function openRoom() {
     leave();
     tryingId = '';
@@ -334,17 +335,28 @@
     dressUp(roomCat);
     renderShop();
     renderStreak();
-    const style = getNanaStyle();
+    const style = noReal ? 'cartone' : getNanaStyle();
     if (roomStyle !== style) { dropCat(); }
     load3D(style).then(function () {
-      if (section.hidden || style !== getNanaStyle()) { return; }
-      if (roomCat === null) { roomCat = makeCat(style); roomStyle = style; }
+      if (section.hidden || (!noReal && style !== getNanaStyle())) { return; }
+      if (roomCat === null) {
+        try { roomCat = makeCat(style); roomStyle = style; }
+        catch (error) {
+          if (style !== 'vera') { throw error; }
+          console.warn(error);
+          noReal = true;
+          [roomCanvas, sceneCanvas] = [roomCanvas, sceneCanvas].map(function (canvas) { const fresh = canvas.cloneNode(false); canvas.replaceWith(fresh); return fresh; });
+          listen();
+          openRoom();
+          return;
+        }
+      }
       light(roomCat, true);
       dressUp(roomCat);
       drawBowl();
       roomCat.ferma();
       roomCat.via();
-    }).catch(function (error) { console.warn(error); statusText.textContent = 'Nana non riesce a comparire: riprova con internet acceso.'; });
+    }).catch(function (error) { console.warn(error); statusText.textContent = error && error.message === 'niente 3D' ? 'Questo telefono non riesce a mostrare Nana in 3D. Tutto il resto funziona.' : 'Nana non riesce a comparire: riprova con internet acceso.'; });
   }
   document.addEventListener('profilo', function () { if (!section.hidden) { openRoom(); } });
   document.addEventListener('sezione', function (event) {

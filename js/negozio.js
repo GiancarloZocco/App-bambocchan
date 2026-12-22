@@ -35,7 +35,7 @@ function getShopPicture(id) {
 function dressUp(cat) {
   const active = getActiveWith(tryingId);
   const order = ['luna', 'pipistrelli', 'viola', 'mattoni', 'edera', 'ragnatela', 'tetto', 'lucine', 'fantasmino', 'tappeto', 'libri', 'candele', 'zucca'];
-  const isReal = getNanaStyle() === 'vera';   // la realistica ha la sua stanza 3D: niente disegni piatti
+  const isReal = cat ? cat.o.vera === 1 : getNanaStyle() === 'vera';   // la realistica ha la sua stanza 3D: niente disegni piatti
   document.querySelector('#nana-room').classList.toggle('is-real', isReal);
   if (cat && cat.scena) { cat.scena.vesti(active); }
   document.querySelector('#nana-decor').innerHTML = isReal ? '' : order.filter(function (id) { return active.includes(id); }).map(function (id) { return '<g>' + DECOR[id] + '</g>'; }).join('');
