@@ -26,12 +26,12 @@ messaging.onBackgroundMessage(function (payload) {
   });
 });
 
-const CACHE_NAME = 'bambocchan-care-v10';
+const CACHE_NAME = 'bambocchan-care-v11';
 
 // I file dell'app: li salvo subito, così funziona senza internet già dalla prima volta
 // Il numero dopo ?v= va alzato (qui, in index.html e in nana.js) a ogni aggiornamento
-const APP_FILES = ['./', 'index.html', 'stile.css?v=10', 'manifest.json', 'nunito.woff2', 'grenze.woff2', 'nana-chat.webp', 'axton-chat.webp', 'nana-vera.webp', 'nana-cartone.webp', 'icon-192.png']
-  .concat(['dati', 'base', 'consigli', 'piano', 'agenda', 'calendario', 'prodotti', 'cicli', 'axton-veloce', 'axton', 'profilo', 'salute', 'mestruo', 'notifiche', 'ponte', 'avvio', 'cloud', 'nana', 'nana-motore', 'nana-mesh', 'nana-accessori', 'nana-vera', 'nana-vera-mesh', 'nana-stanza', 'monete', 'negozio', 'costanza'].map(function (name) { return 'js/' + name + '.js?v=10'; }));
+const APP_FILES = ['./', 'index.html', 'stile.css?v=11', 'manifest.json', 'nunito.woff2', 'grenze.woff2', 'nana-chat.webp', 'axton-chat.webp', 'nana-vera.webp', 'nana-cartone.webp', 'icon-192.png']
+  .concat(['dati', 'base', 'consigli', 'piano', 'agenda', 'calendario', 'prodotti', 'cicli', 'axton-veloce', 'riservato', 'axton', 'profilo', 'salute', 'mestruo', 'notifiche', 'ponte', 'avvio', 'cloud', 'nana', 'nana-motore', 'nana-mesh', 'nana-accessori', 'nana-vera', 'nana-vera-mesh', 'nana-stanza', 'monete', 'negozio', 'costanza'].map(function (name) { return 'js/' + name + '.js?v=11'; }));
 
 self.addEventListener('install', function (event) {
   event.waitUntil(caches.open(CACHE_NAME).then(function (cache) { return cache.addAll(APP_FILES); }).catch(function () {}));

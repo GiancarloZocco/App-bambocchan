@@ -439,3 +439,6 @@ ul { list-style: none; }
 .period-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; } .period-levels button { min-height: 44px; padding: 0 4px; border-radius: 14px; border: 2px solid var(--line); font-size: 14px; font-weight: 800; } .period-levels button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .period-info { padding: 12px 0; border-top: 1px solid var(--line); } .period-info .tip__source { display: block; }
 .period-end { display: grid; justify-items: center; gap: 4px; margin-top: 22px; } .period-end .dialog__button { width: 100%; flex: none; } .period-link { min-height: 44px; font-weight: 700; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; }
+
+/* === CHAT: avviso sulla riservatezza === */
+.chat-privacy { margin: 6px 2px 0; font-size: 13px; line-height: 1.35; color: var(--soft); }

@@ -7,6 +7,7 @@ function plainText(text) {
   return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9%+ ]/g, ' ').replace(/ +/g, ' ').trim();
 }
 
+const SKIN_ALARM = /brucia|bruciore|gonfi|prurito|prude|irritat|sfogo|arrossat|reazione|bolle/;
 const COMMON_WORDS = ['viso', 'crema', 'siero', 'maschera', 'acido', 'prodotto', 'giorno', 'notte', 'sera', 'mattina', 'della', 'delicato', 'delicata', 'dopo', 'prima', 'oggi', 'domani', 'pelle', 'ogni', 'posso', 'usare', 'mettere', 'insieme'];
 
 // I prodotti nominati in una frase: prima il nome intero, poi le parole che lo distinguono
@@ -64,7 +65,7 @@ function answerQuickly(text) {
   const named = findProductsInText(text);
 
   // Prima di tutto la pelle che sta male
-  if (/brucia|bruciore|gonfi|prurito|prude|irritat|sfogo|arrossat|reazione|bolle/.test(clean)) {
+  if (SKIN_ALARM.test(clean)) {
     return { reply: 'Sciacqua il viso con acqua tiepida e per adesso lascia stare il prodotto che ti ha dato fastidio e quelli più forti. Se non passa, senti la dermatologa. Se si gonfiano labbra o viso, o fai fatica a respirare, chiama subito il 112.', actions: [] };
   }
 

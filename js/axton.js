@@ -90,7 +90,7 @@ function buildChatContext() {
   lines.push('Consigli dell\'app in questo momento:');
   const tips = checkRoutine();
   lines.push(tips.length === 0 ? '- nessuno, è tutto a posto' : tips.slice(0, 6).map(function (tip) { return '- ' + tip.title + ': ' + tip.text + (tip.accepted ? ' (lei ha già detto che va bene così)' : ''); }).join('\n'));
-  return lines.join('\n');
+  return hidePrivateNames(lines.join('\n'));
 }
 
 // Spostare un giorno o un orario cambia la routine: Axton propone, decide lei con un tocco
@@ -162,17 +162,24 @@ function loadChat() {
 }
 
 // Mostra una risposta, da qualunque parte arrivi
-function showAnswer(reply, actions) {
+function showAnswer(reply, actions, isLocal) {
   const before = chatLog.lastElementChild;
   const notes = applyChatActions(actions);
   const text = reply || (notes.length > 0 ? 'Fatto!' : 'Non ho capito, puoi ripeterlo?');
-  chatMessages.push({ role: 'model', text: text });
+  chatMessages.push(isLocal ? { role: 'model', text: text, local: true } : { role: 'model', text: text });
   addChatBubble('bot', text);
   // I pulsanti da confermare stanno sotto la risposta
   Array.from(chatLog.querySelectorAll('.chat-action')).filter(function (button) { return !button.disabled && before.compareDocumentPosition(button) === Node.DOCUMENT_POSITION_FOLLOWING; }).forEach(function (button) { chatLog.appendChild(button); });
   notes.forEach(function (note) { addChatBubble('note', note); });
   chatLog.scrollTop = chatLog.scrollHeight;
   saveChat();
+}
+
+// Solo i messaggi che possono uscire: quelli riservati e le loro risposte restano qui (js/riservato.js)
+function getSendableMessages() {
+  return chatMessages.filter(function (message) {
+    return !message.local && !(message.role === 'user' && getPrivateReply(message.text) !== null);
+  }).slice(-12).map(function (message) { return { role: message.role, text: message.text }; });
 }
 
 // Chiede al server di Axton. Restituisce { reply, actions } oppure { problem }
@@ -184,7 +191,7 @@ async function askServer() {
     const response = await fetch(CHAT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-      body: JSON.stringify({ messages: chatMessages.slice(-12), context: buildChatContext() })
+      body: JSON.stringify({ messages: getSendableMessages(), context: buildChatContext() })
     });
     const data = await response.json().catch(function () { return {}; });
     if (!response.ok) { return { problem: data.error || 'Qualcosa è andato storto.' }; }
@@ -194,8 +201,21 @@ async function askServer() {
   }
 }
 
-async function sendChatMessage(text) {
+async function sendChatMessage(text, isReady) {
   if (chatBusy) { return; }
+
+  // Cose personali, pelle che sta male e domande pronte: risponde l'app, a Gemini non arriva niente
+  const privateReply = getPrivateReply(text);
+  const own = privateReply !== null ? { reply: privateReply, actions: [] }
+    : (isReady || SKIN_ALARM.test(plainText(text)) ? answerQuickly(text) : null);
+  if (own !== null) {
+    chatMessages.push({ role: 'user', text: text, local: true });
+    addChatBubble('me', text);
+    showAnswer(own.reply, own.actions, true);
+    drawChatHints();
+    return;
+  }
+
   chatBusy = true;
   chatSend.disabled = true;
   chatMessages.push({ role: 'user', text: text });
@@ -238,7 +258,7 @@ function drawChatHints() {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = hint;
-    button.addEventListener('click', function () { sendChatMessage(hint); });
+    button.addEventListener('click', function () { sendChatMessage(hint, true); });
     box.appendChild(button);
   });
 }
