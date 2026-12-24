@@ -57,6 +57,12 @@ function setCloudData(data) {
 
 // Promemoria dei prossimi 7 giorni (solo quelli non ancora fatti): il server li manda all'orario giusto
 function buildReminders() {
+  // Se non riapri l'app il ciclo resta fermo: i promemoria già pronti non devono correre avanti
+  cyclesWaitAhead = true;
+  try { return collectReminders(); } finally { cyclesWaitAhead = false; }
+}
+
+function collectReminders() {
   const reminders = [];
   const week = planWeek();
   const now = Date.now();

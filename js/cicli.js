@@ -1,7 +1,10 @@
 /* === CICLI A FASI === */
 // Un ciclo è una sequenza di fasi che si ripete da sola, per esempio:
 // 5 giorni di esfoliazione, 2 di riparazione, 3 di pausa, poi si ricomincia.
-// Forma: { id, name, startDay, phases: [{ id, name, days, color, productIds: [] }] }
+// Il ciclo ASPETTA: un giorno conta solo se hai segnato almeno un prodotto della fase.
+// Le fasi senza prodotti (per esempio la pausa) vanno avanti da sole.
+// Forma: { id, name, startDay, anchor, phases: [{ id, name, days, color, productIds: [] }] }
+// anchor = { day, pos }: "il giorno day il ciclo era alla posizione pos" (0 = primo giorno). Può mancare.
 const phaseColors = [
   { id: 'rose', name: 'Rosa' },
   { id: 'gold', name: 'Oro' },
@@ -20,6 +23,8 @@ const cyclePhases = document.querySelector('#cycle-phases');
 const cycleHint = document.querySelector('#cycle-hint');
 const cycleDelete = document.querySelector('#cycle-delete');
 let editingCycleId = '';
+const CYCLES_WAIT_FROM = Math.floor(Date.UTC(2026, 11, 23) / 86400000);   // prima di questo giorno vale il solo calendario, com'era
+let cyclesWaitAhead = false;   // true solo mentre preparo i promemoria (vedi ponte.js)
 let draftPhases = [];   // le fasi mostrate nella finestra mentre si modificano
 
 function saveCycles() { writeJson('care2-cycles', cycles); touchSaved(); }
@@ -30,7 +35,7 @@ function normalizeCycles(saved) {
   const result = [];
   saved.forEach(function (cycle) {
     if (!cycle || !Array.isArray(cycle.phases) || cycle.phases.length === 0) { return; }
-    result.push({
+    const clean = {
       id: String(cycle.id),
       name: String(cycle.name || 'Ciclo'),
       startDay: Number(cycle.startDay) || getTodayNumber(),
@@ -43,7 +48,11 @@ function normalizeCycles(saved) {
           productIds: Array.isArray(phase.productIds) ? phase.productIds.map(String) : []
         };
       })
-    });
+    };
+    if (cycle.anchor && Number(cycle.anchor.day) > 0 && Number(cycle.anchor.pos) >= 0) {
+      clean.anchor = { day: Number(cycle.anchor.day), pos: Number(cycle.anchor.pos) % getCycleLength(clean) };
+    }
+    result.push(clean);
   });
   return result;
 }
@@ -52,10 +61,65 @@ function getCycleLength(cycle) {
   return cycle.phases.reduce(function (sum, phase) { return sum + phase.days; }, 0);
 }
 
+// La fase che sta alla posizione "position" del ciclo
+function getPhaseAt(cycle, position) {
+  let left = position;
+  return cycle.phases.find(function (phase) {
+    if (left < phase.days) { return true; }
+    left = left - phase.days;
+    return false;
+  });
+}
+
+// Quel giorno il ciclo può andare avanti? Sì se la fase non ha prodotti da usare o se ne hai segnato almeno uno
+function isCycleDayDone(cycle, position, dayNumber) {
+  const mine = products.filter(function (product) { return getPhaseAt(cycle, position).productIds.includes(product.id); });
+  if (mine.length === 0) { return true; }
+  const entries = doneLog[getDateKeyFromDayNumber(dayNumber)] || [];
+  if (entries.some(function (entry) { return mine.some(function (product) { return entry.itemId === product.id + '_morning' || entry.itemId === product.id + '_evening'; }); })) { return true; }
+  if (dayNumber < getTodayNumber() || cyclesWaitAhead) { return false; }
+  // Da oggi in poi immagino che lo farai, tranne quando il prodotto riposa per il ciclo mestruale
+  return mine.some(function (product) { return !isRestingForPeriod(product, dayNumber); });
+}
+
+// Il punto da cui contare
+function getCycleAnchor(cycle) {
+  if (cycle.anchor) { return cycle.anchor; }
+  const day = Math.max(cycle.startDay, CYCLES_WAIT_FROM);
+  return { day: day, pos: (day - cycle.startDay) % getCycleLength(cycle) };
+}
+
+// A che giorno del ciclo sei (0 = il primo), -1 se non è ancora iniziato
+function getCyclePosition(cycle, dayNumber) {
+  if (dayNumber < cycle.startDay) { return -1; }
+  const length = getCycleLength(cycle);
+  const anchor = getCycleAnchor(cycle);
+  if (dayNumber <= anchor.day) { return (((anchor.pos - (anchor.day - dayNumber)) % length) + length) % length; }
+  let position = anchor.pos;
+  for (let day = anchor.day; day < dayNumber; day++) {
+    if (isCycleDayDone(cycle, position, day)) { position = (position + 1) % length; }
+  }
+  return position;
+}
+
+// Nel cloud restano 60 giorni di storico: ogni tanto porto avanti il punto da cui contare
+function refreshCycleAnchors() {
+  const today = getTodayNumber();
+  cycles.forEach(function (cycle) {
+    if (today - getCycleAnchor(cycle).day > 50) { cycle.anchor = { day: today - 40, pos: getCyclePosition(cycle, today - 40) }; }
+  });
+}
+
+// true = ieri il ciclo ha aspettato
+function hasCycleWaited(cycle) {
+  const today = getTodayNumber();
+  return today - 1 >= getCycleAnchor(cycle).day && getCyclePosition(cycle, today) === getCyclePosition(cycle, today - 1) && getCycleLength(cycle) > 1;
+}
+
 // In quale fase è il ciclo in un certo giorno? (null se non è ancora iniziato)
 function getCyclePhaseOn(cycle, dayNumber) {
-  if (dayNumber < cycle.startDay) { return null; }
-  let position = (dayNumber - cycle.startDay) % getCycleLength(cycle);
+  let position = getCyclePosition(cycle, dayNumber);
+  if (position < 0) { return null; }
   for (let index = 0; index < cycle.phases.length; index++) {
     const phase = cycle.phases[index];
     if (position < phase.days) {
@@ -161,7 +225,7 @@ function renderCycleList() {
     const today = getCyclePhaseOn(cycle, todayNumber);
     const length = getCycleLength(cycle);
     if (length <= 40) {
-      const position = todayNumber < cycle.startDay ? -1 : (todayNumber - cycle.startDay) % length;
+      const position = getCyclePosition(cycle, todayNumber);
       const track = document.createElement('div');
       track.className = 'cycle-track';
       track.setAttribute('aria-hidden', 'true');
@@ -184,7 +248,26 @@ function renderCycleList() {
       meta.textContent = 'Oggi: ' + today.phase.name + ', giorno ' + today.dayInPhase + ' di ' + today.total;
     }
     info.appendChild(meta);
+    if (today !== null && hasCycleWaited(cycle)) {
+      const waited = document.createElement('p');
+      waited.className = 'product__meta';
+      waited.textContent = 'Ieri non hai segnato niente di questa fase, quindi il ciclo ti ha aspettato.';
+      info.appendChild(waited);
+    }
     item.appendChild(info);
+
+    // Se hai fatto la fase ma ti sei scordata di segnarla (o il contrario) lo sistemi qui
+    if (today !== null) {
+      [['-1', '‹ Giorno prima'], ['1', 'Giorno dopo ›']].forEach(function (step) {
+        const move = document.createElement('button');
+        move.type = 'button';
+        move.className = 'small-button';
+        move.dataset.moveCycle = cycle.id;
+        move.dataset.step = step[0];
+        move.textContent = step[1];
+        item.appendChild(move);
+      });
+    }
 
     const restart = document.createElement('button');
     restart.type = 'button';
@@ -216,7 +299,16 @@ myCyclesList.addEventListener('click', function (event) {
   const restartButton = event.target.closest('[data-restart-cycle]');
   if (restartButton) {
     const cycle = cycles.find(function (c) { return c.id === restartButton.dataset.restartCycle; });
-    if (cycle) { cycle.startDay = getTodayNumber(); refreshAfterCycleChange(); }
+    if (cycle) { cycle.startDay = getTodayNumber(); delete cycle.anchor; refreshAfterCycleChange(); }
+  }
+  const moveButton = event.target.closest('[data-move-cycle]');
+  if (moveButton) {
+    const cycle = cycles.find(function (c) { return c.id === moveButton.dataset.moveCycle; });
+    if (cycle) {
+      const length = getCycleLength(cycle), today = getTodayNumber();
+      cycle.anchor = { day: today, pos: (getCyclePosition(cycle, today) + Number(moveButton.dataset.step) + length) % length };
+      refreshAfterCycleChange();
+    }
   }
 });
 addCycleButton.addEventListener('click', function () { openCycleDialog(''); });
@@ -232,7 +324,7 @@ function openCycleDialog(cycleId) {
 
   editingCycleId = cycle === undefined ? '' : cycle.id;
   cycleTitle.textContent = cycle === undefined ? 'Nuovo ciclo' : 'Modifica ciclo';
-  cycleHint.textContent = 'Scrivi quello che ti ha indicato la dermatologa. I prodotti scelti in una fase si usano solo nei giorni di quella fase.';
+  cycleHint.textContent = 'Scrivi quello che ti ha indicato la dermatologa. I prodotti scelti in una fase si usano solo nei giorni di quella fase. Se un giorno non segni niente, il ciclo ti aspetta.';
   resetDeleteButton(cycleDelete);
   cycleDelete.hidden = cycle === undefined;
 
@@ -398,11 +490,23 @@ cycleForm.addEventListener('submit', function (event) {
   };
 
   const existing = cycles.find(function (c) { return c.id === editingCycleId; });
+  const today = getTodayNumber();
+  let anchor;
+  // Data d'inizio cambiata (o ciclo nuovo) nel passato: oggi sei dove dice il calendario
+  if (values.startDay < today) { anchor = { day: today, pos: (today - values.startDay) % getCycleLength(values) }; }
   if (existing !== undefined) {
-    Object.assign(existing, values);
+    // Stessa data d'inizio: resti alla fase e al giorno in cui eri
+    const before = getCyclePhaseOn(existing, today);
+    const index = before === null ? -1 : values.phases.findIndex(function (phase) { return phase.id === before.phase.id; });
+    if (values.startDay === existing.startDay && index >= 0) {
+      const daysBefore = values.phases.slice(0, index).reduce(function (sum, phase) { return sum + phase.days; }, 0);
+      anchor = { day: today, pos: daysBefore + Math.min(before.dayInPhase, values.phases[index].days) - 1 };
+    }
+    delete existing.anchor;
+    Object.assign(existing, values, anchor === undefined ? {} : { anchor: anchor });
   } else {
     idCounter = idCounter + 1;
-    cycles.push(Object.assign({ id: 'c' + Date.now() + 'x' + idCounter }, values));
+    cycles.push(Object.assign({ id: 'c' + Date.now() + 'x' + idCounter }, values, anchor === undefined ? {} : { anchor: anchor }));
   }
 
   cycleDialog.close();

@@ -173,4 +173,5 @@ function loadSavedData() {
   doneLog = readJson('care2-log', {}) || {};
   health = normalizeHealth(readJson('care2-health', {}) || {});
   cycles = normalizeCycles(readJson('care2-cycles', []));
+  refreshCycleAnchors();
 }
