@@ -151,11 +151,25 @@ function tick() {
     if (healthSelected === yesterday && !healthEditing) { healthSelected = getTodayNumber(); }
     loadSent();
     renderAll();
+    checkVisit();
   }
   checkReminders();
   updateNextReminder(planWeek());
   updateSweetMessage();   // col passare delle ore una terapia può risultare "indietro"
 }
+
+// Riaprendo l'app dal giorno prima si vedrebbe ancora ieri per qualche secondo: aggiorno subito
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { tick(); } });
+
+// true = sullo schermo c'è ancora il giorno prima: aggiorno, e quel tocco non conta
+function isScreenOld() {
+  if (getDateKey(new Date()) === renderedDayKey) { return false; }
+  tick();
+  return true;
+}
+
+// Dopo mezzanotte (fino alle 4) le cose segnate valgono già per il giorno nuovo: lo ricordo
+function isAfterMidnight() { return new Date().getHours() < 4; }
 
 // Legge profilo, prodotti e storico dalla memoria del dispositivo
 function loadSavedData() {

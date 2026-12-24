@@ -48,14 +48,50 @@ function getNextDue(product) {
   return product.nextDue;
 }
 
-// Se è in ritardo, la prossima volta realistica è oggi (quando lo segni)
-function getEffectiveNextDue(product) {
-  return Math.max(getNextDue(product), getTodayNumber());
+// I prodotti "1 volta a settimana" in ritardo si mettono in fila: due prodotti che non vanno usati
+// nello stesso giorno non tornano fuori insieme, e lasciano il posto a quelli già previsti.
+// Restituisce { id del prodotto: tra quanti giorni tocca a lui } contando da baseDay
+function getLateQueue(baseDay, week) {
+  const accepted = getAcceptedTips();
+  const clash = function (a, b) {
+    const rule = getPairRule({ type: a.type, name: a.name }, { type: b.type, name: b.name });
+    return rule !== undefined && rule.apart === 'giorno' && !accepted.includes('coppia:' + [a.id, b.id].sort().join('+'));
+  };
+  const rolling = products.filter(function (product) { return getEffectiveKind(product) === 'rolling'; });
+  const isLate = function (product) { return getNextDue(product) < baseDay && product.lastDone !== baseDay; };
+  const queue = {};
+  const placed = [];
+  rolling.filter(isLate).sort(function (a, b) { return getNextDue(a) - getNextDue(b); }).forEach(function (product) {
+    let chosen = 0;
+    for (let offset = 0; offset < 7; offset++) {
+      const day = baseDay + offset;
+      const others = placed.filter(function (item) { return item.offset === offset; }).map(function (item) { return item.product; })
+        .concat(rolling.filter(function (other) { return !isLate(other) && (getNextDue(other) === day || other.lastDone === day); }))
+        .concat(products.filter(function (other) {
+          const kind = getEffectiveKind(other);
+          if (kind === 'weekly') { return week[getWeekdayIndexFromDayNumber(day)].includes(other.id); }
+          return kind === 'cycle' && getCyclePhasesForDay(day).some(function (info) { return info.phase.productIds.includes(other.id); });
+        }));
+      if (!others.some(function (other) { return clash(product, other); })) { chosen = offset; break; }
+    }
+    placed.push({ product: product, offset: chosen });
+    queue[product.id] = chosen;
+  });
+  return queue;
 }
 
 // Il prodotto "1 volta a settimana" è in programma in questo giorno?
-function isRollingDueOn(product, dayNumber, todayNumber) {
+function isRollingDueOn(product, dayNumber, todayNumber, week) {
   const nextDue = getNextDue(product);
+
+  // Promemoria preparati in anticipo: se non lo segni resta da fare anche il giorno dopo
+  if (waitAhead && dayNumber > todayNumber) {
+    return nextDue === dayNumber || (nextDue < dayNumber && getLateQueue(dayNumber, week)[product.id] === 0);
+  }
+  if (dayNumber >= todayNumber && nextDue < todayNumber && product.lastDone !== todayNumber) {
+    const first = todayNumber + getLateQueue(todayNumber, week)[product.id];
+    return dayNumber >= first && (dayNumber - first) % 7 === 0;
+  }
 
   if (dayNumber === todayNumber) {
     // Oggi: è in programma, in ritardo oppure l'hai appena segnato
@@ -64,11 +100,19 @@ function isRollingDueOn(product, dayNumber, todayNumber) {
   if (dayNumber < todayNumber) {
     return false;
   }
-  if (nextDue > todayNumber) {
-    return dayNumber >= nextDue && (dayNumber - nextDue) % 7 === 0;
-  }
-  // In ritardo: la prossima volta sarà 7 giorni dopo il giorno in cui lo segni (oggi)
-  return (dayNumber - todayNumber) % 7 === 0;
+  return dayNumber >= nextDue && (dayNumber - nextDue) % 7 === 0;
+}
+
+// Un prodotto uscito da un ciclo torna "1 volta a settimana": riparto dall'ultima volta che l'hai segnato
+function refreshRollingFromLog() {
+  const today = getTodayNumber();
+  products.forEach(function (product) {
+    if (getEffectiveKind(product) !== 'rolling' || getNextDue(product) >= today) { return; }
+    for (let day = today; day > getNextDue(product) - 7 && day > today - 60; day--) {
+      const isUsed = (doneLog[getDateKeyFromDayNumber(day)] || []).some(function (entry) { return entry.itemId.startsWith(product.id + '_'); });
+      if (isUsed) { product.lastDone = day; product.nextDue = day + 7; return; }
+    }
+  });
 }
 
 // Segna (o toglie) il "fatto di oggi" per un prodotto "1 volta a settimana":
@@ -187,9 +231,10 @@ function planWeek() {
 
   // I prodotti "1 volta a settimana" hanno il giorno scelto da te: li segno per primi,
   // così gli altri prodotti li evitano se non vanno usati insieme
+  // (quelli in ritardo no: cercano loro un giorno libero, se no gli altri si sposterebbero ogni giorno)
   products.forEach(function (product) {
-    if (getEffectiveKind(product) === 'rolling') {
-      week[getWeekdayIndexFromDayNumber(getEffectiveNextDue(product))].push(product.id);
+    if (getEffectiveKind(product) === 'rolling' && getNextDue(product) >= getTodayNumber()) {
+      week[getWeekdayIndexFromDayNumber(getNextDue(product))].push(product.id);
     }
   });
 
@@ -285,7 +330,7 @@ function getItemsForDate(date, week) {
     // "1 volta a settimana": conta il giorno scelto da te e l'ultima volta che lo hai segnato
     let lateSince = 0;
     if (kind === 'rolling') {
-      if (!isRollingDueOn(product, dayNumber, todayNumber)) {
+      if (!isRollingDueOn(product, dayNumber, todayNumber, week)) {
         return;
       }
       if (dayNumber === todayNumber && getNextDue(product) < todayNumber && getPeriodOn(getNextDue(product)) === undefined) {
@@ -397,6 +442,8 @@ function describeSchedule(product, week) {
     const nextDue = getNextDue(product);
 
     if (nextDue < getTodayNumber()) {
+      const wait = product.lastDone === getTodayNumber() ? 0 : getLateQueue(getTodayNumber(), week)[product.id];
+      if (wait > 0) { return 'In ritardo da ' + formatDayNumber(nextDue) + ', tocca a lui ' + formatDayNumber(getTodayNumber() + wait) + ': prima c\'è qualcosa che non va usato insieme'; }
       return 'In ritardo da ' + formatDayNumber(nextDue) + ': te lo ricordo finché non lo segni';
     }
     return 'Prossima volta ' + formatDayNumber(nextDue) + ', poi ogni 7 giorni';

@@ -24,7 +24,7 @@ const cycleHint = document.querySelector('#cycle-hint');
 const cycleDelete = document.querySelector('#cycle-delete');
 let editingCycleId = '';
 const CYCLES_WAIT_FROM = Math.floor(Date.UTC(2026, 11, 23) / 86400000);   // prima di questo giorno vale il solo calendario, com'era
-let cyclesWaitAhead = false;   // true solo mentre preparo i promemoria (vedi ponte.js)
+let waitAhead = false;   // true solo mentre preparo i promemoria (vedi ponte.js)
 let draftPhases = [];   // le fasi mostrate nella finestra mentre si modificano
 
 function saveCycles() { writeJson('care2-cycles', cycles); touchSaved(); }
@@ -77,7 +77,7 @@ function isCycleDayDone(cycle, position, dayNumber) {
   if (mine.length === 0) { return true; }
   const entries = doneLog[getDateKeyFromDayNumber(dayNumber)] || [];
   if (entries.some(function (entry) { return mine.some(function (product) { return entry.itemId === product.id + '_morning' || entry.itemId === product.id + '_evening'; }); })) { return true; }
-  if (dayNumber < getTodayNumber() || cyclesWaitAhead) { return false; }
+  if (dayNumber < getTodayNumber() || waitAhead) { return false; }
   // Da oggi in poi immagino che lo farai, tranne quando il prodotto riposa per il ciclo mestruale
   return mine.some(function (product) { return !isRestingForPeriod(product, dayNumber); });
 }
@@ -288,6 +288,8 @@ function renderCycleList() {
 }
 
 function refreshAfterCycleChange() {
+  refreshRollingFromLog();
+  writeJson('care2-products', products);
   saveCycles();
   renderAll();
   checkReminders();

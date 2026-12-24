@@ -126,8 +126,8 @@ function renderAgenda(week) {
   }
 
   // Scorciatoia per correggere ieri (per esempio se hai fatto la routine dopo mezzanotte)
-  const yesterdayButton = createActionRow('edit-yesterday', 'edit', 'Dimenticato qualcosa ieri?', 'Tocca per segnarlo adesso');
-  
+  const yesterdayButton = isAfterMidnight() ? createActionRow('edit-yesterday', 'edit', 'È passata mezzanotte', 'Hai appena fatto la routine di ieri sera? Segnala qui') : createActionRow('edit-yesterday', 'edit', 'Dimenticato qualcosa ieri?', 'Tocca per segnarlo adesso');
+  if (isAfterMidnight()) { agendaView.appendChild(yesterdayButton); }   // a quest'ora sta in cima
 
   for (let offset = 0; offset < 7; offset++) {
     const date = getDateWithOffset(offset);
@@ -181,7 +181,7 @@ function renderAgenda(week) {
     }
 
     agendaView.appendChild(section);
-    if (offset === 0) { agendaView.appendChild(yesterdayButton); }   // subito sotto la giornata di oggi
+    if (offset === 0 && !isAfterMidnight()) { agendaView.appendChild(yesterdayButton); }   // subito sotto la giornata di oggi
   }
 }
 
@@ -303,6 +303,7 @@ function handleAgendaChange(event) {
   if (!target.classList.contains('check__input')) {
     return;
   }
+  if (isScreenOld()) { return; }
 
   const week = planWeek();
   const today = new Date();

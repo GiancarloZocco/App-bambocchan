@@ -92,6 +92,12 @@ function startPeriod(dayNumber) {
   period.mode = 'dolce';
 }
 
+// Il ciclo che è appena scaduto da solo (negli ultimi 3 giorni): può darsi che non sia finito davvero
+function getJustEndedPeriod() {
+  const today = getTodayNumber();
+  return getPeriod().starts.find(function (item) { return item.day + item.days <= today && item.day + item.days > today - 3 && today - item.day < 14; });
+}
+
 // Ogni quanti giorni arriva di solito (null = non lo so ancora)
 function getPeriodRhythm() {
   const starts = getPeriod().starts;
@@ -197,6 +203,7 @@ function renderPeriod() {
 
 // Non è in corso: un pulsante grande e basta
 function renderPeriodStart(page, wasOpen) {
+  if (getJustEndedPeriod() !== undefined) { page.appendChild(periodButton('continue', 'Non è ancora finito', 'dialog__button period-big')); }
   page.appendChild(periodButton('today', 'È arrivato oggi', 'dialog__button dialog__button--primary period-big'));
   page.appendChild(periodButton('yesterday', 'È arrivato ieri', 'dialog__button period-big'));
   const other = periodFold('altro', 'Un altro giorno', wasOpen);
@@ -337,7 +344,7 @@ function savePeriod() {
 
 periodSection.addEventListener('click', function (event) {
   const button = event.target.closest('[data-period]');
-  if (button === null) { return; }
+  if (button === null || isScreenOld()) { return; }
   const action = button.dataset.period;
   const period = getPeriod();
   const today = getTodayNumber();
@@ -351,6 +358,7 @@ periodSection.addEventListener('click', function (event) {
     startPeriod(inputValueToDayNumber(value));
     window.scrollTo(0, 0);
   }
+  if (action === 'continue') { const last = getJustEndedPeriod(); last.days = today - last.day + 1; window.scrollTo(0, 0); }
   if (action === 'mode') { period.mode = button.dataset.mode; }
   if (action === 'level') {
     period.choices = period.choices.filter(function (item) { return item.id !== button.dataset.product; });

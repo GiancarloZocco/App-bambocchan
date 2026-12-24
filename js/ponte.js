@@ -58,8 +58,8 @@ function setCloudData(data) {
 // Promemoria dei prossimi 7 giorni (solo quelli non ancora fatti): il server li manda all'orario giusto
 function buildReminders() {
   // Se non riapri l'app il ciclo resta fermo: i promemoria già pronti non devono correre avanti
-  cyclesWaitAhead = true;
-  try { return collectReminders(); } finally { cyclesWaitAhead = false; }
+  waitAhead = true;
+  try { return collectReminders(); } finally { waitAhead = false; }
 }
 
 function collectReminders() {
@@ -91,7 +91,13 @@ function collectReminders() {
   const allReminders = reminders.concat(collectHealthReminders(now));
 
   allReminders.sort(function (a, b) { return a.at - b.at; });
-  return allReminders.slice(0, 500);
+  // Al massimo 500, ma le visite restano sempre
+  let room = 500 - allReminders.filter(function (item) { return item.tag.startsWith('a_'); }).length;
+  return allReminders.filter(function (item) {
+    if (item.tag.startsWith('a_')) { return true; }
+    room = room - 1;
+    return room >= 0;
+  });
 }
 
 window.appBridge = { isEmpty: isPhoneEmpty, getData: getCloudData, setData: setCloudData, buildReminders: buildReminders };

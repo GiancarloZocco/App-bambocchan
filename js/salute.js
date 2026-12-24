@@ -525,8 +525,11 @@ function renderHealthToday() {
   healthTodayView.appendChild(createQuietCard(health.quietDay === dateKey));
 
   // Scorciatoia per correggere ieri
-  const yesterdayButton = createActionRow('edit-yesterday', 'edit', 'Dimenticato qualcosa ieri?', 'Tocca per segnarlo adesso');
-  healthTodayView.appendChild(yesterdayButton);
+  if (isAfterMidnight()) {
+    healthTodayView.prepend(createActionRow('edit-yesterday', 'edit', 'È passata mezzanotte', 'Hai appena preso qualcosa di ieri sera? Segnalo qui'));
+  } else {
+    healthTodayView.appendChild(createActionRow('edit-yesterday', 'edit', 'Dimenticato qualcosa ieri?', 'Tocca per segnarlo adesso'));
+  }
 }
 
 // "Giornata no": la gattina che dorme sotto la coperta. Un tocco la accende o la spegne
@@ -860,6 +863,7 @@ healthTabs.forEach(function (tab) {
 
 /* --- Azioni: acqua, giornata no, spunte --- */
 function handleHealthTodayClick(event) {
+  if (isScreenOld()) { return; }
   const editButton = event.target.closest('[data-edit-appointment]');
   if (editButton !== null) {
     openAppointmentDialog(editButton.dataset.editAppointment);
@@ -893,6 +897,7 @@ function handleHealthTodayChange(event) {
   if (!target.classList.contains('check__input')) {
     return;
   }
+  if (isScreenOld()) { return; }
 
   const item = getHealthItemsForDay(getTodayNumber()).find(function (candidate) {
     return candidate.key === target.dataset.doseKey;
@@ -1087,6 +1092,21 @@ function openTherapyDialog(therapyId) {
   therapyName.focus();
 }
 
+// Se cambi l'orario di una terapia già presa oggi, resta presa: se no te la ricorderei due volte
+function moveTakenDoses(therapy, times) {
+  const entries = health.taken[getDateKey(new Date())] || [];
+  const isMine = function (entry) { return entry.key.startsWith(therapy.id + '@'); };
+  const used = entries.filter(function (entry) { return isMine(entry) && times.includes(entry.time); }).map(function (entry) { return entry.time; });
+  entries.filter(function (entry) { return isMine(entry) && !times.includes(entry.time); }).forEach(function (entry) {
+    const free = times.filter(function (time) { return !used.includes(time) && !therapy.times.includes(time); })
+      .sort(function (a, b) { return Math.abs(timeToMinutes(a) - timeToMinutes(entry.time)) - Math.abs(timeToMinutes(b) - timeToMinutes(entry.time)); });
+    if (free.length === 0) { return; }
+    entry.time = free[0];
+    entry.key = therapy.id + '@' + free[0];
+    used.push(free[0]);
+  });
+}
+
 function handleTherapySubmit(event) {
   event.preventDefault();
 
@@ -1123,6 +1143,7 @@ function handleTherapySubmit(event) {
 
   const existing = health.therapies.find(function (item) { return item.id === editingTherapyId; });
   if (existing !== undefined) {
+    moveTakenDoses(existing, times);
     Object.assign(existing, values);
   } else {
     const now = new Date();
